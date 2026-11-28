@@ -512,7 +512,7 @@ test('IMP-15: Mobile-first onboarding banner, apple-touch-icon, 2-step spotlight
   const ttHelpBody = app.document.getElementById('help-modal-body')?.innerHTML || '';
   assert.doesNotMatch(ttHelpBody, /data-help-tab/, 'Help modal does not fragment small content into tabs');
   assert.doesNotMatch(ttHelpBody, /まずはこれだけ/, 'Help modal avoids verbose preamble');
-  assert.match(ttHelpBody, /help-install-details/, 'Home-screen install guide uses inline details instead of extra modal switch');
+  assert.doesNotMatch(ttHelpBody, /help-install-details/, 'PWA install guide stays hidden until widget support is ready');
   assert.match(ttHelpBody, /is-current-guide/, 'Current page item is highlighted in unified guide');
   app.context.closeHelpModal();
 
