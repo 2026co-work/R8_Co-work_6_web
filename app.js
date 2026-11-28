@@ -2405,16 +2405,6 @@ function renderTimetableBanners(date = new Date()) {
     banners += `<div class="alert alert-warning timetable-banner day-substitution day-sub-alert"><span class="badge blue">授業振替</span> 本日は<strong>${escapeHTML(subName)}授業</strong>を実施します。</div>`;
   }
 
-  const holidayEv = events.find(e =>
-    (e.type === 'holiday' || e.type === 'break' || e.hasClasses === false) &&
-    e.type !== 'exam' &&
-    (e.date === dateStr || (e.endDate && dateStr >= e.date && dateStr <= e.endDate))
-  );
-  if (!sub && (holidayEv || weekdayNum === 0 || weekdayNum === 6)) {
-    const label = holidayEv?.title || holidayEv?.name || (weekdayNum === 0 || weekdayNum === 6 ? '週末・休業日' : '休業日（祝日）');
-    banners += `<div class="alert alert-warning timetable-banner holiday-banner"><span class="badge yellow">祝日・休業日</span> 本日は${escapeHTML(label)}です。</div>`;
-  }
-
   const isExam = events.some(e => e.type === 'exam' && dateStr >= e.date && (!e.endDate || dateStr <= e.endDate));
   if (isExam) {
     const examLink = FEATURE_FLAGS.exam
