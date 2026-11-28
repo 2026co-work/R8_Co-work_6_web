@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>カレンダー形式（.ics）の取り込み方法 — 明石高専 非公式学生ポータル</title>
+  <title>.icsの使い方（カレンダー取り込み） — 明石高専 非公式学生ポータル</title>
   <link rel="stylesheet" href="./guide.css">
   <script>if (location.search.includes('embed=1')) document.documentElement.classList.add('is-embedded');</script>
 </head>
@@ -11,35 +11,45 @@
   <main class="guide-wrap">
     <div class="guide-topbar">
       <a href="../#calendar" class="back-link">← 行事予定に戻る</a>
-      <span class="guide-badge">別添ガイド / カレンダー連携 (.ics)</span>
+      <span class="guide-badge">ガイド / .icsの使い方</span>
     </div>
 
-    <h1>カレンダー形式（.ics）をアプリに取り込む</h1>
-    <p class="lead">授業時間割や年間行事予定を <code>.ics</code> ファイルとして保存し、iPhone 標準カレンダーや Google カレンダーに取り込むことで、スマホの通知やウィジェットで予定を確認できます。</p>
+    <h1>.ics の使い方（カレンダー取り込み）</h1>
+    <p class="lead"><code>.ics</code> は、時間割や行事予定をスマホの標準カレンダーや Google カレンダーへ一括登録できるファイル形式です。一度取り込むと、通知やウィジェットで予定を確認できます。</p>
 
     <section class="card">
       <h2><span class="step-num">1</span>ポータルから .ics ファイルを保存する</h2>
-      <p><strong>「行事予定」</strong> ページ下部、または <strong>「時間割」</strong> ページの保存形式で「カレンダー形式 (.ics)」を選び、<strong>「プレビュー &amp; カレンダー形式で保存」</strong> を押します。</p>
-      <p>出力対象（授業スケジュール / 年間行事予定）や期間を確認し、<strong>「カレンダー形式で出力 (.ics)」</strong> を押してファイルをダウンロードします。</p>
+      <p><strong>「行事予定」</strong> または <strong>「時間割」</strong>（保存形式「カレンダー形式 (.ics)」）から <strong>「プレビュー &amp; カレンダー形式で保存」</strong> を押し、対象を選んでダウンロードします。</p>
       <figure class="figure-box">
         <img src="./ical-export.png" alt="カレンダー形式で保存のプレビュー画面">
-        <figcaption>対象データと件数をプレビューで確認してから .ics を保存できます。</figcaption>
+        <figcaption>対象（授業時間割／年間行事予定）と期間を確認して保存できます。</figcaption>
       </figure>
     </section>
 
     <section class="card">
       <h2><span class="step-num">2</span>iPhone（標準カレンダー）に取り込む</h2>
-      <p>Safari でダウンロード後に表示されるファイルを開く（または「ファイル」アプリ内のダウンロードから <code>.ics</code> をタップ）と、予定の一覧が表示されます。</p>
-      <p>画面の <strong>「すべてを追加」</strong>（または登録先カレンダーを選択して「追加」）をタップすると、一括で登録されます。</p>
-      <div class="note-box">
-        <strong>ヒント：</strong>時間割専用のカレンダーを新しく作って登録すると、後から一括削除や色分けがしやすくなります。
-      </div>
+      <p>Safari のダウンロード一覧（または「ファイル」アプリ）から保存した <code>.ics</code> ファイルをタップし、画面の <strong>「すべてを追加」</strong> を押すと一括登録されます。</p>
+      <figure class="figure-box">
+        <div class="shot-slot" data-shot="iphone-ics-import">
+          <strong>実機スクリーンショット配置枠（iPhone）</strong>
+          <span>.ics を開いて「すべてを追加」を押す画面</span>
+          <code>public/guide/iphone-ics-import.png</code>
+        </div>
+        <figcaption>取り込み先に新規カレンダーを作っておくと、後から色分けや削除がしやすくなります。</figcaption>
+      </figure>
     </section>
 
     <section class="card">
-      <h2><span class="step-num">3</span>Google カレンダーに取り込む</h2>
-      <p>Google カレンダーのスマホアプリ単体では <code>.ics</code> インポート画面がないため、<strong>ブラウザ（PC版表示）の Google カレンダー</strong> を開きます。</p>
-      <p>右上の歯車アイコン <strong>⚙（設定）→「インポート / エクスポート」</strong> から保存した <code>.ics</code> ファイルを選択して「インポート」を押すと、同じ Google アカウントのスマホアプリにも自動で同期されます。</p>
+      <h2><span class="step-num">3</span>Google カレンダーに取り込む（Android / PC）</h2>
+      <p>Google カレンダーアプリ単体には取り込み画面がないため、<strong>ブラウザ版 Google カレンダー</strong>（PC版表示）を開き、右上の <strong>⚙（設定）→「インポート / エクスポート」</strong> から <code>.ics</code> を読み込みます。</p>
+      <figure class="figure-box">
+        <div class="shot-slot" data-shot="google-ics-import">
+          <strong>実機スクリーンショット配置枠（Google カレンダー）</strong>
+          <span>設定 → インポート画面</span>
+          <code>public/guide/google-ics-import.png</code>
+        </div>
+        <figcaption>インポート後、同じ Google アカウントのスマホアプリにも自動で同期されます。</figcaption>
+      </figure>
     </section>
 
     <nav class="cross-links" aria-label="関連ページ">
