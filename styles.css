@@ -547,8 +547,8 @@ body.size-modal-open{overflow:hidden}
 .cal-jump-link:hover{background:var(--surface-subtle);color:var(--wine)}
 [data-theme="dark"] .cal-jump-link:hover{background:#232838;color:#f4a8b8}
 .cal-jump-sep{font-size:11px;color:var(--line)}
-.calendar-export-footer{display:flex;justify-content:flex-end;margin-top:16px}
-.calendar-export-footer .button svg{width:15px;height:15px}
+.calendar-export-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.calendar-export-footer .button svg,.ical-guide-trigger svg{width:15px;height:15px}
 .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s}
 .chip:hover{border-color:var(--wine)}
 .chip.active{background:#252b39;color:#fff;border-color:#252b39}
