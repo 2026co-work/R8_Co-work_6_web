@@ -1634,7 +1634,7 @@ function renderQuickLinks() {
     <section class="panel quick-links" id="quick-links">
       <div class="panel-head">
         <h2>${icon('link')}リンク</h2>
-        <a class="text-link" href="#links">編集${icon('arrow')}</a>
+        <a class="text-link" href="#links?edit=1">編集${icon('arrow')}</a>
       </div>
       ${gridHtml}
     </section>
@@ -2388,7 +2388,7 @@ function linksView() {
       ${renderSpeedDialGrid(resolvedLinks, { editable: myLinksManageMode, includeAdd: true, iconOnly: linksState.iconOnly })}
       ${editBarHtml}
     </section>
-    ${archiveList.length ? `<details class="links-archive-quiet"><summary>${icon('chevronRight')}公式PDFアーカイブ（${archiveList.length}件）</summary><div class="links-archive-list">${archiveList.join('')}</div></details>` : ''}
+    ${archiveList.length ? `<details class="links-archive-quiet"><summary>${icon('chevronRight')}公式PDFへのリンク（${archiveList.length}件）</summary><div class="links-archive-list">${archiveList.join('')}</div></details>` : ''}
     ${renderLinkEditorModal(resolvedLinks)}`;
 }
 
@@ -3562,6 +3562,11 @@ function render() {
   if (page !== 'links') {
     editingMyLinkId = '';
     myLinksManageMode = false;
+  } else if (typeof location !== 'undefined' && String(location.hash || '').includes('edit=1')) {
+    myLinksManageMode = true;
+    if (typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+      try { history.replaceState(null, '', '#links'); } catch {}
+    }
   }
   const breadcrumbEl = document.getElementById('breadcrumb');
   if (breadcrumbEl) breadcrumbEl.textContent = names[page];
@@ -3592,22 +3597,22 @@ function render() {
       ? `<div class="guide-spotlight-card" id="guide-spotlight-card" data-step="0" role="dialog" aria-label="初回案内 1/2" data-export-exclude>
           <div class="guide-spotlight-head">
             <span class="guide-spotlight-step">1 / 2</span>
-            <strong>メニューから画面を切り替え</strong>
+            <strong>はじめての方へ：メニュー案内</strong>
           </div>
-          <p>左上の ≡ ボタンから時間割・年間予定・リンク集へ切り替えられます。</p>
+          <p>ようこそ！左上の ≡ ボタンから時間割・年間予定・リンク集へ切り替えられます。</p>
           <div class="guide-spotlight-actions">
-            <button type="button" class="guide-spotlight-skip" id="guide-spotlight-skip">スキップ</button>
+            <button type="button" class="guide-spotlight-skip" id="guide-spotlight-skip">あとで見る</button>
             <button type="button" class="button" id="guide-spotlight-next">次へ →</button>
           </div>
         </div>`
       : `<div class="guide-spotlight-card" id="guide-spotlight-card" data-step="1" role="dialog" aria-label="初回案内 ${showHamburgerStep ? '2/2' : '1/1'}" data-export-exclude>
           <div class="guide-spotlight-head">
             <span class="guide-spotlight-step">${showHamburgerStep ? '2 / 2' : '1 / 1'}</span>
-            <strong>各ページの「使い方」</strong>
+            <strong>まずは「使い方」から</strong>
           </div>
-          <p>操作に迷ったら、画面右上の「使い方」からいつでも確認できます。</p>
+          <p>各ページの右上に「使い方」ボタンがあります。操作に迷ったらいつでも開けます。</p>
           <div class="guide-spotlight-actions">
-            <button type="button" class="guide-spotlight-skip" id="guide-spotlight-skip">スキップ</button>
+            <button type="button" class="guide-spotlight-skip" id="guide-spotlight-skip">閉じる</button>
             <button type="button" class="button" id="guide-spotlight-open-help">使い方を開く</button>
           </div>
         </div>`)
@@ -3744,6 +3749,11 @@ function render() {
   if (spotlightSkipBtn && !spotlightSkipBtn.dataset?.spotlightSkipBound) {
     if (spotlightSkipBtn.dataset) spotlightSkipBtn.dataset.spotlightSkipBound = '1';
     spotlightSkipBtn.addEventListener('click', dismissHelpSpotlight);
+  }
+  const spotlightBackdropEl = document.getElementById('guide-spotlight-backdrop');
+  if (spotlightBackdropEl && !spotlightBackdropEl.dataset?.spotlightBackdropBound) {
+    if (spotlightBackdropEl.dataset) spotlightBackdropEl.dataset.spotlightBackdropBound = '1';
+    spotlightBackdropEl.addEventListener('click', dismissHelpSpotlight);
   }
   document.getElementById('help-modal-close')?.addEventListener('click', closeHelpModal);
   document.getElementById('help-modal-ok')?.addEventListener('click', closeHelpModal);
