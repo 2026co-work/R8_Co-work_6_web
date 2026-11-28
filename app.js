@@ -38,7 +38,7 @@ const icons = {
   train:'M7 4h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM4 11h16M8.5 15h.01M15.5 15h.01M8 18l-2 3M16 18l2 3',
   atom:'M12 12m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0-2.8 0M12 3c2.3 0 4.2 4 4.2 9s-1.9 9-4.2 9-4.2-4-4.2-9 1.9-9 4.2-9ZM4.5 16.3c-1.2-2.1 1.4-5.7 5.7-8.2s8.7-2.8 9.9-.7-1.4 5.7-5.7 8.2-8.7 2.8-9.9.7ZM4.5 7.7c1.2-2.1 5.6-1.8 9.9.7s6.9 6.1 5.7 8.2-5.6 1.8-9.9-.7-6.9-6.1-5.7-8.2Z',
 };
-const FEATURE_FLAGS = { exam: false, cafeteria: false };
+const FEATURE_FLAGS = { exam: false, cafeteria: false, pwaGuide: false };
 const MS365_PORTAL_URL = 'https://kosenjp.sharepoint.com/sites/27akashi/students-portal/Lists/henkou/view1.aspx?viewid=a5680f87%2D5471%2D4706%2D9536%2Dd4998c34ff72';
 const names={home:'ホーム',timetable:'時間割',exam:'定期試験',calendar:'年間予定',cafeteria:'食堂メニュー',links:'リンク集'};
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name] || icons.info}"/></svg>`;
@@ -2660,14 +2660,14 @@ function renderHelpGuideContent(focusKey = 'home') {
       </li>`;
     }).join('')}</ul>
   </div>
-  <details class="help-install-details">
+  ${FEATURE_FLAGS.pwaGuide ? `<details class="help-install-details">
     <summary>スマホのホーム画面に追加（アプリとして使う）</summary>
     <p class="help-install-desc">ブラウザの「ホーム画面に追加」を使うと、アイコンから1タップで全画面起動できます。</p>
     <div class="help-pwa-btns">
       <button type="button" class="button secondary" data-open-guide="./guide/ios.html?embed=1" data-guide-title="iPhone (Safari) でホーム画面に追加">iPhone (Safari) の手順</button>
       <button type="button" class="button secondary" data-open-guide="./guide/android.html?embed=1" data-guide-title="Android (Chrome) でホーム画面に追加">Android (Chrome) の手順</button>
     </div>
-  </details>`;
+  </details>` : ''}`;
 }
 
 function renderAppendixGuideModal() {
