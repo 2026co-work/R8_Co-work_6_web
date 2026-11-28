@@ -40,7 +40,7 @@ const icons = {
 };
 const FEATURE_FLAGS = { exam: false, cafeteria: false, pwaGuide: false };
 const MS365_PORTAL_URL = 'https://kosenjp.sharepoint.com/sites/27akashi/students-portal/Lists/henkou/view1.aspx?viewid=a5680f87%2D5471%2D4706%2D9536%2Dd4998c34ff72';
-const names={home:'ホーム',timetable:'時間割',exam:'定期試験',calendar:'年間予定',cafeteria:'食堂メニュー',links:'リンク集'};
+const names={home:'ホーム',timetable:'時間割表',exam:'定期試験',calendar:'年間予定',cafeteria:'食堂メニュー',links:'リンク集'};
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name] || icons.info}"/></svg>`;
 const setBtnContent = (el, iconName, text) => {
   if (!el) return;
@@ -2436,7 +2436,7 @@ function timetable() {
   const sourcePdfUrl = getTimetablePdfUrl();
   const updatedText = timetableMeta?.updated || (timetableMeta?.updatedAt ? String(timetableMeta.updatedAt).slice(0, 10) : '') || SOURCE?.updated || '2026-09-24';
 
-  return `${heading(`${fyText} ${termText}時間割`,'',`<div class="heading-actions">${themeToggleBtn()}${pageHelpBtn('timetable')}</div>`)}
+  return `${heading(`${fyText} ${termText}時間割表`,'',`<div class="heading-actions">${themeToggleBtn()}${pageHelpBtn('timetable')}</div>`)}
     ${renderTimetableBanners(new Date())}
     <details class="panel timetable-controls" id="filter-details" ${filterOpen ? 'open' : ''}>
       <summary class="panel-head filter-summary">
@@ -2631,7 +2631,7 @@ function closeLinkEditorModal() {
 
 const HELP_GUIDE_ITEMS = [
   { id: 'home', title: 'ホーム', summary: '今日の時間割とよく使うリンクを見られます。' },
-  { id: 'timetable', title: '時間割', summary: '時間割を見たり、それを画像やカレンダーに登録できる形で保存できます。' },
+  { id: 'timetable', title: '時間割表', summary: '時間割を見たり、それを画像やカレンダーに登録できる形で保存できます。' },
   { id: 'calendar', title: '年間予定', summary: '高専祭などのイベントや期末週間などを確認し、カレンダーで保存できます。' },
   { id: 'links', title: 'リンク集', summary: 'シラバスやTeams、授業変更リストへのリンクがあります。欲しいリンクを追加することもできます。' }
 ];
@@ -3591,7 +3591,7 @@ function render() {
             <span class="guide-spotlight-step">このページの案内 1 / 2</span>
             <strong>メニューから画面を切り替え</strong>
           </div>
-          <p>左上の ≡ ボタンから時間割・年間予定・リンク集へ切り替えられます。</p>
+          <p>左上の ≡ ボタンから時間割表・年間予定・リンク集へ切り替えられます。</p>
           <div class="guide-spotlight-actions">
             <button type="button" class="guide-spotlight-skip" id="guide-spotlight-skip">閉じる</button>
             <button type="button" class="button" id="guide-spotlight-next">次へ →</button>
