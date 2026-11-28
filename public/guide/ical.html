@@ -15,90 +15,65 @@
     </div>
 
     <h1>.ics の使い方（カレンダー取り込み）</h1>
-    <p class="lead"><code>.ics</code> は、時間割や行事予定をスマホの標準カレンダーや Google カレンダーへ一括登録できるファイル形式です。一度取り込むと、通知やウィジェットで予定を確認できます。</p>
+    <p class="lead"><code>.ics</code> ファイルを読み込み、時間割や行事予定を Google カレンダーまたは iPhone 標準カレンダーに登録する手順です。</p>
 
     <section class="card">
-      <h2><span class="step-num">1</span>ポータルから .ics ファイルを保存する</h2>
-      <p><strong>「行事予定」</strong> または <strong>「時間割」</strong>（保存形式「カレンダー形式 (.ics)」）から保存ボタンを押します。期間や対象を確認し、<strong>「カレンダー形式で出力 (.ics)」</strong> をタップしてダウンロードしてください。</p>
+      <h2><span class="step-num">1</span>ポータルから .ics を保存する</h2>
+      <p>「行事予定」または「時間割」（保存形式「カレンダー形式 (.ics)」）から保存ボタンを押し、<strong>「カレンダー形式で出力 (.ics)」</strong> をタップしてダウンロードします。</p>
       <div class="shot-grid">
         <figure class="figure-box shot-item">
           <img src="./ical-step1-export.jpg" alt="ポータルでカレンダー形式で出力 (.ics) をタップする画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">1-1</span>対象と期間を確認し、「カレンダー形式で出力 (.ics)」をタップ</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step2-download.jpg" alt="ブラウザで .ics ファイルのダウンロードを確認する画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">1-2</span>「ダウンロード」をタップして端末に保存</figcaption>
+          <figcaption><span class="shot-step-tag">1</span>「カレンダー形式で出力 (.ics)」をタップして保存</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="card">
       <h2><span class="step-num">2</span>Google カレンダーに取り込む（Android / PC）</h2>
-      <p>Google カレンダーのスマホアプリには <code>.ics</code> の取り込み機能がありません。また、通常のリンクをタップすると自動でアプリが開いてしまうため、<strong>下のボタンから URL をコピーし、Chrome などのブラウザのアドレスバーに貼り付けて</strong>開いてください。</p>
+      <p>下のボタンで URL をコピーし、Chrome などのブラウザのアドレスバーに貼り付けて開きます。</p>
 
       <div class="url-copy-box">
         <code class="url-copy-code" id="gcal-url">https://calendar.google.com/</code>
         <button type="button" class="url-copy-btn" id="copy-gcal-url-btn">URLをコピー</button>
       </div>
 
-      <div class="note-box">
-        スマホから開いた場合は、ブラウザ右上のメニューから <strong>「PC版サイト」</strong>（iPhone Safari は「デスクトップ用Webサイトを表示」）に切り替えると、下の画面と同じ設定メニューが表示されます。
-      </div>
-
       <div class="shot-grid">
         <figure class="figure-box shot-item">
-          <img src="./ical-step3-paste-url.jpg" alt="ChromeのアドレスバーにGoogleカレンダーのURLを貼り付ける画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-1</span>コピーした URL をブラウザのアドレスバーに貼り付けて開く</figcaption>
+          <img src="./ical-step3-paste-url.jpg" alt="ブラウザのアドレスバーにGoogleカレンダーのURLを貼り付ける画面" loading="lazy">
+          <figcaption><span class="shot-step-tag">2-1</span>コピーした URL をアドレスバーに貼り付けて開く</figcaption>
         </figure>
         <figure class="figure-box shot-item">
-          <img src="./ical-step4-gear.jpg" alt="PC版Googleカレンダー右上の歯車アイコン" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-2</span>PC版表示に切り替え、右上の歯車（⚙）をタップ</figcaption>
+          <img src="./ical-step4-gear.jpg" alt="Googleカレンダー右上の歯車アイコン" loading="lazy">
+          <figcaption><span class="shot-step-tag">2-2</span>右上の ⚙ →「設定」を開く</figcaption>
         </figure>
         <figure class="figure-box shot-item">
-          <img src="./ical-step5-settings.jpg" alt="歯車メニューから設定を開く画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-3</span>メニューから「設定」をタップ</figcaption>
+          <img src="./ical-step7-create-calendar.jpg" alt="新しいカレンダーを作成して名前を入力する画面" loading="lazy">
+          <figcaption><span class="shot-step-tag">2-3</span>「カレンダーを追加」→「新しいカレンダーを作成」で名前を入力し、「カレンダーを作成」を押す</figcaption>
         </figure>
         <figure class="figure-box shot-item">
-          <img src="./ical-step6-add-calendar.jpg" alt="設定の左メニューで新しいカレンダーを作成を選ぶ画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-4</span>左メニュー「カレンダーを追加」→「新しいカレンダーを作成」（色分け・一括削除に便利）</figcaption>
+          <img src="./ical-step10-import-run.jpg" alt="インポート / エクスポート画面でファイルと追加先カレンダーを選んでインポートを押す画面" loading="lazy">
+          <figcaption><span class="shot-step-tag">2-4</span>「インポート / エクスポート」で保存した <code>.ics</code> と作成したカレンダーを選び、「インポート」を押す</figcaption>
         </figure>
         <figure class="figure-box shot-item">
-          <img src="./ical-step7-create-calendar.jpg" alt="高専行事予定という名前で新しいカレンダーを作成する画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-5</span>名前（例：<code>高専行事予定</code>・<code>高専時間割</code>）を入力して「カレンダーを作成」</figcaption>
+          <img src="./ical-step11-done.jpg" alt="インポート完了ダイアログ" loading="lazy">
+          <figcaption><span class="shot-step-tag">2-5</span>「〇件の予定をインポートしました。」と表示されたら「OK」を押す</figcaption>
         </figure>
         <figure class="figure-box shot-item">
-          <img src="./ical-step8-import-menu.jpg" alt="インポート / エクスポート画面でパソコンからファイルを選択する画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-6</span>左メニュー「インポート / エクスポート」→「パソコンからファイルを選択」をタップ</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step9-pick-download.jpg" alt="ファイル選択画面でダウンロードフォルダを開く画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-7</span>ファイル選択で「ダウンロード」を開き、保存した <code>.ics</code> を選択</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step10-import-run.jpg" alt="追加先に高専行事予定を選んでインポートを押す画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-8</span>「カレンダーに追加」で作成したカレンダーを選び、「インポート」をタップ</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step11-done.jpg" alt="49件の予定をインポートしましたの完了ダイアログ" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-9</span>「〇件の予定をインポートしました。」と表示されたら完了</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step12-calendar-app.jpg" alt="Googleカレンダーアプリに高専祭や月曜授業などが反映された月間画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-10</span>同じアカウントの Google カレンダーアプリにも自動で反映されます</figcaption>
+          <img src="./ical-step12-calendar-app.jpg" alt="Googleカレンダーアプリへの反映例" loading="lazy">
+          <figcaption><span class="shot-step-tag">2-6</span>Google カレンダーアプリで反映を確認</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="card">
       <h2><span class="step-num">3</span>iPhone（標準カレンダー）に取り込む</h2>
-      <p>Safari のダウンロード一覧（または「ファイル」アプリ）から保存した <code>.ics</code> ファイルをタップし、画面の <strong>「すべてを追加」</strong> を押すと一括登録されます。</p>
+      <p>ダウンロード一覧または「ファイル」アプリから保存した <code>.ics</code> ファイルをタップし、<strong>「すべてを追加」</strong> を押します。</p>
       <figure class="figure-box">
         <div class="shot-slot" data-shot="iphone-ics-import">
           <strong>実機スクリーンショット配置枠（iPhone）</strong>
           <span>.ics を開いて「すべてを追加」を押す画面</span>
           <code>public/guide/iphone-ics-import.png</code>
         </div>
-        <figcaption>取り込み先に新規カレンダーを作っておくと、後から色分けや削除がしやすくなります。</figcaption>
       </figure>
     </section>
 
