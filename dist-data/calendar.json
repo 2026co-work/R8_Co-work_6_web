@@ -167,7 +167,7 @@
     {
       "date": "2026-07-29",
       "title": "前期予備日",
-      "hasClasses": true,
+      "hasClasses": false,
       "type": "academic"
     },
     {
@@ -293,7 +293,7 @@
     {
       "date": "2027-02-01",
       "title": "後期予備日",
-      "hasClasses": true,
+      "hasClasses": false,
       "type": "academic"
     },
     {
