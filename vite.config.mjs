@@ -34,6 +34,15 @@ function copyDistAssetsPlugin() {
         cpSync(srcManifest, destManifest);
         console.log('[vite] Mirrored manifest.webmanifest -> dist/manifest.webmanifest');
       }
+
+      // 4. Mirror guide/ into dist/guide/
+      const srcGuide = resolve('guide');
+      const destGuide = resolve('dist/guide');
+      if (existsSync(srcGuide)) {
+        mkdirSync(destGuide, { recursive: true });
+        cpSync(srcGuide, destGuide, { recursive: true });
+        console.log('[vite] Mirrored guide/ -> dist/guide/');
+      }
     },
   };
 }
