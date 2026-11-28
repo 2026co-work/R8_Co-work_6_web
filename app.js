@@ -3276,7 +3276,8 @@ function getExpandedHolidayDates() {
   const events = Array.isArray(calendarData?.events) ? calendarData.events : [];
   const dates = new Set();
   for (const ev of events) {
-    if (!ev || !(ev.type === 'holiday' || ev.type === 'break' || ev.type === 'vacation' || ev.hasClasses === false) || ev.type === 'exam') continue;
+    const isSpare = String(ev?.title || '').includes('予備日');
+    if (!ev || !(ev.type === 'holiday' || ev.type === 'break' || ev.type === 'vacation' || ev.type === 'exam' || ev.hasClasses === false || isSpare)) continue;
     const startStr = ev.date || ev.startDate;
     if (!startStr || !/^\d{4}-\d{2}-\d{2}$/.test(startStr)) continue;
     const endStr = ev.endDate && /^\d{4}-\d{2}-\d{2}$/.test(ev.endDate) ? ev.endDate : startStr;
@@ -3296,7 +3297,14 @@ function getActiveSemesterInfo() {
   const term = timetableMeta?.term || '後期';
   const fy = Number(timetableMeta?.fiscalYear) || 2026;
   const termObj = term === '前期' ? calendarData?.terms?.zenki : calendarData?.terms?.kouki;
-  const until = termObj?.closingDate || termObj?.endDate || (term === '前期' ? `${fy}-08-07` : `${fy + 1}-02-28`);
+  let until = termObj?.closingDate || termObj?.endDate || (term === '前期' ? `${fy}-08-07` : `${fy + 1}-02-28`);
+  if (termObj?.examStartDate && /^\d{4}-\d{2}-\d{2}$/.test(termObj.examStartDate)) {
+    const d = new Date(`${termObj.examStartDate}T00:00:00Z`);
+    if (!Number.isNaN(d.getTime())) {
+      d.setUTCDate(d.getUTCDate() - 1);
+      until = d.toISOString().slice(0, 10);
+    }
+  }
   return {
     fiscalYear: fy,
     term,

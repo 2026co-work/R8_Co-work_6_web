@@ -238,7 +238,11 @@ function buildCalendarVevents(calendarData = {}, options = {}) {
     const start = formatDateIcs(sub.date, 0);
     if (!start) return;
     const end = formatDateIcs(sub.date, 1);
-    const summary = sub.reason || sub.note || (sub.substituteDay ? `${sub.substituteDay}曜日授業振替` : '授業振替');
+    const rawDay = sub.substituteDay
+      ? String(sub.substituteDay).replace(/曜日$/, '')
+      : (Number(sub.effectiveDay) >= 1 && Number(sub.effectiveDay) <= 5 ? DAYS_OF_WEEK[Number(sub.effectiveDay) - 1] : '');
+    const summary = rawDay ? `${rawDay}曜授業` : '授業振替';
+    const detail = sub.note || sub.reason || '';
 
     vevents.push([
       'BEGIN:VEVENT',
@@ -246,7 +250,7 @@ function buildCalendarVevents(calendarData = {}, options = {}) {
       `DTSTART;VALUE=DATE:${start}`,
       end ? `DTEND;VALUE=DATE:${end}` : '',
       `SUMMARY:${escapeIcsText(summary)}`,
-      sub.note && sub.note !== summary ? `DESCRIPTION:${escapeIcsText(sub.note)}` : '',
+      detail && detail !== summary ? `DESCRIPTION:${escapeIcsText(detail)}` : '',
       'STATUS:CONFIRMED',
       'END:VEVENT'
     ].filter(Boolean).join('\r\n'));
