@@ -1120,7 +1120,7 @@ const DEFAULT_LINKS = [
   { id: 'default:webclass', name: 'WebClass', url: 'https://webclass.kosen-k.go.jp/webclass/login.php?auth_mode=SAML', brand: 'webclass', brandIcon: 'lmsScreen' },
   { id: 'default:physics', name: '物理', fullName: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', brand: 'physics', brandIcon: 'atom', maxGrade: 2 },
   { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', brandIcon: 'libraryBooks' },
-  { id: 'default:jr', name: 'JR神戸線', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', brandIcon: 'train' },
+  { id: 'default:jr', name: 'JR神戸線運行情報', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', brandIcon: 'train' },
   { id: 'default:sanyo', name: '山陽電車', fullName: '山陽電車 遅延証明書', url: 'https://www.sanyo-railway.co.jp/railway/delay/index.html' },
 ];
 const DEFAULT_LINK_IDS = new Set(DEFAULT_LINKS.map(d => d.id));
