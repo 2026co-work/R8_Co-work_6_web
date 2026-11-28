@@ -2804,21 +2804,21 @@ function positionSpotlightPointer() {
   }
   const vw = window.innerWidth || 390;
   const vh = window.innerHeight || 844;
-  const cardRect = typeof card.getBoundingClientRect === 'function' ? card.getBoundingClientRect() : { top: vh - 160 };
-  const maxBottom = Math.max(120, (cardRect.top || vh - 160) - 56);
   const tx = rect.left + rect.width / 2;
   const ty = rect.top + rect.height / 2;
-  // 画面中央側の余白に向けて矢印を配置し、ターゲット中心を指す
-  const vx = (vw / 2) - tx;
-  const vy = (vh / 2) - ty;
-  const len = Math.hypot(vx, vy) || 1;
-  const ux = vx / len;
-  const uy = vy / len;
-  const edgeOffsetX = (rect.width / 2) * Math.abs(ux);
-  const edgeOffsetY = (rect.height / 2) * Math.abs(uy);
-  const dist = Math.hypot(edgeOffsetX, edgeOffsetY) + 38;
-  const ax = Math.min(Math.max(24, tx + ux * dist), vw - 24);
-  const ay = Math.min(Math.max(24, ty + uy * dist), maxBottom);
+  const cardRect = typeof card.getBoundingClientRect === 'function' ? card.getBoundingClientRect() : { width: Math.min(420, vw - 24), height: 140 };
+  const cardW = cardRect.width || Math.min(420, vw - 24);
+  const cardH = cardRect.height || 140;
+  const minLeft = isHamburgerMenuVisible() ? 12 : 254;
+  const maxLeft = Math.max(minLeft, vw - cardW - 12);
+  const cardLeft = Math.min(Math.max(minLeft, tx - cardW / 2), maxLeft);
+  const cardTop = Math.min(Math.max(64, rect.bottom + 54), Math.max(64, vh - cardH - 16));
+  card.style.left = `${Math.round(cardLeft)}px`;
+  card.style.top = `${Math.round(cardTop)}px`;
+
+  // 矢印はターゲット下端とカード上端の間（またはターゲット直近の余白）に配置
+  const ax = Math.min(Math.max(24, tx), vw - 24);
+  const ay = Math.max(24, Math.min(rect.bottom + 27, cardTop - 24));
   const angleDeg = Math.atan2(ty - ay, tx - ax) * (180 / Math.PI) + 90;
   pointer.hidden = false;
   pointer.style.left = `${Math.round(ax)}px`;
@@ -3586,20 +3586,20 @@ function render() {
   }
   const spotlightCardHtml = spotlightActive
     ? (effectiveSpotlightStep === 0
-      ? `<div class="guide-spotlight-card" id="guide-spotlight-card" data-step="0" role="dialog" aria-label="初回案内 1/2" data-export-exclude>
+      ? `<div class="guide-spotlight-card" id="guide-spotlight-card" data-step="0" role="dialog" aria-label="このページの案内 1/2" data-export-exclude>
           <div class="guide-spotlight-head">
-            <span class="guide-spotlight-step">1 / 2</span>
-            <strong>はじめての方へ：メニュー案内</strong>
+            <span class="guide-spotlight-step">このページの案内 1 / 2</span>
+            <strong>メニューから画面を切り替え</strong>
           </div>
-          <p>ようこそ！左上の ≡ ボタンから時間割・年間予定・リンク集へ切り替えられます。</p>
+          <p>左上の ≡ ボタンから時間割・年間予定・リンク集へ切り替えられます。</p>
           <div class="guide-spotlight-actions">
-            <button type="button" class="guide-spotlight-skip" id="guide-spotlight-skip">あとで見る</button>
+            <button type="button" class="guide-spotlight-skip" id="guide-spotlight-skip">閉じる</button>
             <button type="button" class="button" id="guide-spotlight-next">次へ →</button>
           </div>
         </div>`
-      : `<div class="guide-spotlight-card" id="guide-spotlight-card" data-step="1" role="dialog" aria-label="初回案内 ${showHamburgerStep ? '2/2' : '1/1'}" data-export-exclude>
+      : `<div class="guide-spotlight-card" id="guide-spotlight-card" data-step="1" role="dialog" aria-label="このページの案内 ${showHamburgerStep ? '2/2' : '1/1'}" data-export-exclude>
           <div class="guide-spotlight-head">
-            <span class="guide-spotlight-step">${showHamburgerStep ? '2 / 2' : '1 / 1'}</span>
+            <span class="guide-spotlight-step">このページの案内 ${showHamburgerStep ? '2 / 2' : '1 / 1'}</span>
             <strong>まずは「使い方」から</strong>
           </div>
           <p>各ページの右上に「使い方」ボタンがあります。操作に迷ったらいつでも開けます。</p>
