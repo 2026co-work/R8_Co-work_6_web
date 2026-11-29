@@ -3570,7 +3570,7 @@ function render() {
   }
   const breadcrumbEl = document.getElementById('breadcrumb');
   if (breadcrumbEl) breadcrumbEl.textContent = names[page];
-  document.title = `${names[page]} — 明石高専`;
+  document.title = `${names[page]} — 明石高専 非公式学生ポータル`;
   document.querySelectorAll('[data-page]').forEach(a => {
     const isActive = a.dataset.page === page;
     a.classList.toggle('active', isActive);
