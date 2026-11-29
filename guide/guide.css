@@ -310,3 +310,18 @@ html.is-embedded .cross-links { display: none; }
   line-height: 1.7;
 }
 .step-list li + li { margin-top: 4px; }
+.cal-subbranch {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.cal-subbranch summary {
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cal-subbranch .cal-branch-body {
+  padding: 4px 12px 12px;
+}
