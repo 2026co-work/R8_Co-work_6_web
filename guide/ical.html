@@ -18,7 +18,7 @@
     <p class="lead"><code>.ics</code> ファイルを読み込み、時間割や行事予定を Google カレンダーまたは Apple カレンダーに登録する手順です。</p>
 
     <div class="note-box">
-      <strong>PC をお持ちの場合：</strong>パソコンのブラウザから操作する方が画面が広く、ファイルの選択や設定がやりやすくなります。
+      <strong>PC での操作がおすすめ：</strong>iPhone でも Android でもスマホからの取り込み操作は手間がかかるため、PC をお持ちの場合は PC のブラウザやアプリから取り込む方が簡単です。
     </div>
 
     <section class="card">
@@ -33,63 +33,104 @@
     </section>
 
     <section class="card">
-      <h2><span class="step-num">2</span>使っているカレンダーに取り込む</h2>
-      <p>お使いのカレンダーに合わせて、どちらかを開いて手順を進めてください。</p>
+      <h2><span class="step-num">2</span>使っているカレンダー・端末を選ぶ</h2>
+      <p>お使いのカレンダーと端末（PC / スマホ）を開いて手順を進めてください。</p>
 
       <details class="cal-branch" id="branch-gcal">
-        <summary>Google カレンダーに取り込む（PC / Android）</summary>
+        <summary>Google カレンダーに取り込む（Windows / Mac / Android / iPhone）</summary>
         <div class="cal-branch-body">
-          <p>下のボタンで URL をコピーし、Chrome などのブラウザのアドレスバーに貼り付けて開きます。</p>
+          <details class="cal-subbranch" id="branch-gcal-pc">
+            <summary>PC の場合（Windows / Mac）</summary>
+            <div class="cal-branch-body">
+              <ol class="step-list">
+                <li>PC ブラウザで <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener noreferrer">Google カレンダー（インポート / エクスポート）</a> を開く</li>
+                <li>（必要なら）左メニュー「カレンダーを追加」→「新しいカレンダーを作成」で専用カレンダーを作る</li>
+                <li>「パソコンからファイルを選択」で保存した <code>.ics</code> を選び、「カレンダーに追加」で追加先を指定して <strong>「インポート」</strong> を押す</li>
+              </ol>
+            </div>
+          </details>
 
-          <div class="url-copy-box">
-            <code class="url-copy-code" id="gcal-url">https://calendar.google.com/calendar/u/0/r?hl=ja</code>
-            <button type="button" class="url-copy-btn" id="copy-gcal-url-btn">URLをコピー</button>
-          </div>
+          <details class="cal-subbranch" id="branch-gcal-mobile">
+            <summary>スマホの場合（Android / iPhone）</summary>
+            <div class="cal-branch-body">
+              <p>下のボタンで URL をコピーし、Chrome などのブラウザのアドレスバーに貼り付けて開きます。</p>
 
-          <div class="shot-grid">
-            <figure class="figure-box shot-item">
-              <img src="./ical-step3-paste-url.jpg" alt="ブラウザのアドレスバーにGoogleカレンダーのURLを貼り付ける画面" loading="lazy">
-              <figcaption><span class="shot-step-tag">2-1</span>コピーした URL をアドレスバーに貼り付けて開く</figcaption>
-            </figure>
-            <figure class="figure-box shot-item">
-              <img src="./ical-step4-gear.jpg" alt="Googleカレンダー右上の歯車アイコン" loading="lazy">
-              <figcaption><span class="shot-step-tag">2-2</span>右上の ⚙ →「設定」を開く</figcaption>
-            </figure>
-            <figure class="figure-box shot-item">
-              <img src="./ical-step7-create-calendar.jpg" alt="新しいカレンダーを作成して名前を入力する画面" loading="lazy">
-              <figcaption><span class="shot-step-tag">2-3</span>「カレンダーを追加」→「新しいカレンダーを作成」で名前を入力し、「カレンダーを作成」を押す</figcaption>
-            </figure>
-            <figure class="figure-box shot-item">
-              <img src="./ical-step10-import-run.jpg" alt="インポート / エクスポート画面でファイルと追加先カレンダーを選んでインポートを押す画面" loading="lazy">
-              <figcaption><span class="shot-step-tag">2-4</span>「インポート / エクスポート」で保存した <code>.ics</code> と作成したカレンダーを選び、「インポート」を押す</figcaption>
-            </figure>
-            <figure class="figure-box shot-item">
-              <img src="./ical-step11-done.jpg" alt="インポート完了ダイアログ" loading="lazy">
-              <figcaption><span class="shot-step-tag">2-5</span>「〇件の予定をインポートしました。」と表示されたら「OK」を押す</figcaption>
-            </figure>
-            <figure class="figure-box shot-item">
-              <img src="./ical-step12-calendar-app.jpg" alt="Googleカレンダーアプリへの反映例" loading="lazy">
-              <figcaption><span class="shot-step-tag">2-6</span>Google カレンダーアプリで反映を確認</figcaption>
-            </figure>
-          </div>
+              <div class="url-copy-box">
+                <code class="url-copy-code" id="gcal-url">https://calendar.google.com/calendar/u/0/r?hl=ja</code>
+                <button type="button" class="url-copy-btn" id="copy-gcal-url-btn">URLをコピー</button>
+              </div>
+
+              <div class="shot-grid">
+                <figure class="figure-box shot-item">
+                  <img src="./ical-step3-paste-url.jpg" alt="ブラウザのアドレスバーにGoogleカレンダーのURLを貼り付ける画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-1</span>コピーした URL をアドレスバーに貼り付けて開く</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./ical-step4-gear.jpg" alt="Googleカレンダー右上の歯車アイコン" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-2</span>右上の ⚙ →「設定」を開く</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./ical-step7-create-calendar.jpg" alt="新しいカレンダーを作成して名前を入力する画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-3</span>「カレンダーを追加」→「新しいカレンダーを作成」で名前を入力し、「カレンダーを作成」を押す</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./ical-step10-import-run.jpg" alt="インポート / エクスポート画面でファイルと追加先カレンダーを選んでインポートを押す画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-4</span>「インポート / エクスポート」で保存した <code>.ics</code> と作成したカレンダーを選び、「インポート」を押す</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./ical-step11-done.jpg" alt="インポート完了ダイアログ" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-5</span>「〇件の予定をインポートしました。」と表示されたら「OK」を押す</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./ical-step12-calendar-app.jpg" alt="Googleカレンダーアプリへの反映例" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-6</span>Google カレンダーアプリで反映を確認</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
         </div>
       </details>
 
       <details class="cal-branch" id="branch-applecal">
-        <summary>Apple カレンダー（iPhone 標準）に取り込む（メール経由）</summary>
+        <summary>Apple カレンダーに取り込む（Mac / iPhone）</summary>
         <div class="cal-branch-body">
-          <ol class="step-list">
-            <li>ダウンロードした <code>.ics</code> ファイルを開き、共有ボタンから iPhone 標準の <strong>「メール」</strong> を選んで自分宛てに送信する</li>
-            <li>標準の <strong>「メール」</strong> アプリで届いたメールを開き、添付された <code>.ics</code> をタップする</li>
-            <li>表示された画面で <strong>「すべてを追加」</strong> を押し、追加先のカレンダーを選ぶ</li>
-          </ol>
-          <figure class="figure-box">
-            <div class="shot-slot" data-shot="iphone-ics-import">
-              <strong>実機スクリーンショット配置枠（iPhone）</strong>
-              <span>メール添付の .ics を開いて「すべてを追加」を押す画面</span>
-              <code>guide/iphone-ics-import.png</code>
+          <details class="cal-subbranch" id="branch-applecal-mac">
+            <summary>Mac の場合（PC）</summary>
+            <div class="cal-branch-body">
+              <ol class="step-list">
+                <li>ダウンロードした <code>.ics</code> ファイルをダブルクリックする（または「カレンダー」アプリへドラッグ＆ドロップ）</li>
+                <li>追加先のカレンダーを選んで <strong>「OK」</strong> を押す</li>
+              </ol>
             </div>
-          </figure>
+          </details>
+
+          <details class="cal-subbranch" id="branch-applecal-iphone">
+            <summary>iPhone の場合（メール経由）</summary>
+            <div class="cal-branch-body">
+              <div class="shot-grid">
+                <figure class="figure-box shot-item">
+                  <img src="./iphone-step1-attach.jpg" alt="iPhone標準メールアプリでファイルを添付を選ぶ画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-1</span>標準の「メール」アプリで自分宛ての新規メールを開き、添付アイコン →「ファイルを添付」を押す</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./iphone-step2-send.jpg" alt="保存した .ics を添付して送信ボタンを押す画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-2</span>保存した <code>.ics</code> を選び、右上の送信ボタン（↑）を押す</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./iphone-step3-open-ics.jpg" alt="届いたメールの添付 .ics をタップする画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-3</span>届いたメールを開き、添付された <code>.ics</code> をタップする</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./iphone-step4-add-all.jpg" alt="予定一覧の右上にあるすべて追加を押す画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-4</span>右上の <strong>「すべて追加」</strong> を押し、追加先カレンダーを選ぶ</figcaption>
+                </figure>
+                <figure class="figure-box shot-item">
+                  <img src="./iphone-step5-done.jpg" alt="Appleカレンダーに予定が反映された画面" loading="lazy">
+                  <figcaption><span class="shot-step-tag">2-5</span>Apple カレンダーアプリで反映を確認</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
         </div>
       </details>
     </section>
