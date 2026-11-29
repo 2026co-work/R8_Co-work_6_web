@@ -270,3 +270,43 @@ html.is-embedded .cross-links { display: none; }
   font-weight: 700;
   vertical-align: middle;
 }
+.cal-branch {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(127, 127, 127, 0.04);
+  overflow: hidden;
+}
+.cal-branch summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.cal-branch summary::-webkit-details-marker { display: none; }
+.cal-branch summary::before {
+  content: "▶";
+  font-size: 11px;
+  color: var(--wine);
+  transition: transform 0.15s ease;
+}
+.cal-branch[open] summary::before {
+  transform: rotate(90deg);
+}
+.cal-branch-body {
+  padding: 4px 14px 14px;
+  border-top: 1px solid var(--line);
+}
+.step-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.step-list li + li { margin-top: 4px; }

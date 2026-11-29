@@ -15,7 +15,11 @@
     </div>
 
     <h1>.ics の使い方（カレンダー取り込み）</h1>
-    <p class="lead"><code>.ics</code> ファイルを読み込み、時間割や行事予定を Google カレンダーまたは iPhone 標準カレンダーに登録する手順です。</p>
+    <p class="lead"><code>.ics</code> ファイルを読み込み、時間割や行事予定を Google カレンダーまたは Apple カレンダーに登録する手順です。</p>
+
+    <div class="note-box">
+      <strong>PC をお持ちの場合：</strong>パソコンのブラウザから操作する方が画面が広く、ファイルの選択や設定がやりやすくなります。
+    </div>
 
     <section class="card">
       <h2><span class="step-num">1</span>ポータルから .ics を保存する</h2>
@@ -29,52 +33,65 @@
     </section>
 
     <section class="card">
-      <h2><span class="step-num">2</span>Google カレンダーに取り込む（Android / PC）</h2>
-      <p>下のボタンで URL をコピーし、Chrome などのブラウザのアドレスバーに貼り付けて開きます。</p>
+      <h2><span class="step-num">2</span>使っているカレンダーに取り込む</h2>
+      <p>お使いのカレンダーに合わせて、どちらかを開いて手順を進めてください。</p>
 
-      <div class="url-copy-box">
-        <code class="url-copy-code" id="gcal-url">https://calendar.google.com/calendar/u/0/r?hl=ja</code>
-        <button type="button" class="url-copy-btn" id="copy-gcal-url-btn">URLをコピー</button>
-      </div>
+      <details class="cal-branch" id="branch-gcal">
+        <summary>Google カレンダーに取り込む（PC / Android）</summary>
+        <div class="cal-branch-body">
+          <p>下のボタンで URL をコピーし、Chrome などのブラウザのアドレスバーに貼り付けて開きます。</p>
 
-      <div class="shot-grid">
-        <figure class="figure-box shot-item">
-          <img src="./ical-step3-paste-url.jpg" alt="ブラウザのアドレスバーにGoogleカレンダーのURLを貼り付ける画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-1</span>コピーした URL をアドレスバーに貼り付けて開く</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step4-gear.jpg" alt="Googleカレンダー右上の歯車アイコン" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-2</span>右上の ⚙ →「設定」を開く</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step7-create-calendar.jpg" alt="新しいカレンダーを作成して名前を入力する画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-3</span>「カレンダーを追加」→「新しいカレンダーを作成」で名前を入力し、「カレンダーを作成」を押す</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step10-import-run.jpg" alt="インポート / エクスポート画面でファイルと追加先カレンダーを選んでインポートを押す画面" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-4</span>「インポート / エクスポート」で保存した <code>.ics</code> と作成したカレンダーを選び、「インポート」を押す</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step11-done.jpg" alt="インポート完了ダイアログ" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-5</span>「〇件の予定をインポートしました。」と表示されたら「OK」を押す</figcaption>
-        </figure>
-        <figure class="figure-box shot-item">
-          <img src="./ical-step12-calendar-app.jpg" alt="Googleカレンダーアプリへの反映例" loading="lazy">
-          <figcaption><span class="shot-step-tag">2-6</span>Google カレンダーアプリで反映を確認</figcaption>
-        </figure>
-      </div>
-    </section>
+          <div class="url-copy-box">
+            <code class="url-copy-code" id="gcal-url">https://calendar.google.com/calendar/u/0/r?hl=ja</code>
+            <button type="button" class="url-copy-btn" id="copy-gcal-url-btn">URLをコピー</button>
+          </div>
 
-    <section class="card">
-      <h2><span class="step-num">3</span>iPhone（標準カレンダー）に取り込む</h2>
-      <p>ダウンロード一覧または「ファイル」アプリから保存した <code>.ics</code> ファイルをタップし、<strong>「すべてを追加」</strong> を押します。</p>
-      <figure class="figure-box">
-        <div class="shot-slot" data-shot="iphone-ics-import">
-          <strong>実機スクリーンショット配置枠（iPhone）</strong>
-          <span>.ics を開いて「すべてを追加」を押す画面</span>
-          <code>guide/iphone-ics-import.png</code>
+          <div class="shot-grid">
+            <figure class="figure-box shot-item">
+              <img src="./ical-step3-paste-url.jpg" alt="ブラウザのアドレスバーにGoogleカレンダーのURLを貼り付ける画面" loading="lazy">
+              <figcaption><span class="shot-step-tag">2-1</span>コピーした URL をアドレスバーに貼り付けて開く</figcaption>
+            </figure>
+            <figure class="figure-box shot-item">
+              <img src="./ical-step4-gear.jpg" alt="Googleカレンダー右上の歯車アイコン" loading="lazy">
+              <figcaption><span class="shot-step-tag">2-2</span>右上の ⚙ →「設定」を開く</figcaption>
+            </figure>
+            <figure class="figure-box shot-item">
+              <img src="./ical-step7-create-calendar.jpg" alt="新しいカレンダーを作成して名前を入力する画面" loading="lazy">
+              <figcaption><span class="shot-step-tag">2-3</span>「カレンダーを追加」→「新しいカレンダーを作成」で名前を入力し、「カレンダーを作成」を押す</figcaption>
+            </figure>
+            <figure class="figure-box shot-item">
+              <img src="./ical-step10-import-run.jpg" alt="インポート / エクスポート画面でファイルと追加先カレンダーを選んでインポートを押す画面" loading="lazy">
+              <figcaption><span class="shot-step-tag">2-4</span>「インポート / エクスポート」で保存した <code>.ics</code> と作成したカレンダーを選び、「インポート」を押す</figcaption>
+            </figure>
+            <figure class="figure-box shot-item">
+              <img src="./ical-step11-done.jpg" alt="インポート完了ダイアログ" loading="lazy">
+              <figcaption><span class="shot-step-tag">2-5</span>「〇件の予定をインポートしました。」と表示されたら「OK」を押す</figcaption>
+            </figure>
+            <figure class="figure-box shot-item">
+              <img src="./ical-step12-calendar-app.jpg" alt="Googleカレンダーアプリへの反映例" loading="lazy">
+              <figcaption><span class="shot-step-tag">2-6</span>Google カレンダーアプリで反映を確認</figcaption>
+            </figure>
+          </div>
         </div>
-      </figure>
+      </details>
+
+      <details class="cal-branch" id="branch-applecal">
+        <summary>Apple カレンダー（iPhone 標準）に取り込む（メール経由）</summary>
+        <div class="cal-branch-body">
+          <ol class="step-list">
+            <li>ダウンロードした <code>.ics</code> ファイルを開き、共有ボタンから iPhone 標準の <strong>「メール」</strong> を選んで自分宛てに送信する</li>
+            <li>標準の <strong>「メール」</strong> アプリで届いたメールを開き、添付された <code>.ics</code> をタップする</li>
+            <li>表示された画面で <strong>「すべてを追加」</strong> を押し、追加先のカレンダーを選ぶ</li>
+          </ol>
+          <figure class="figure-box">
+            <div class="shot-slot" data-shot="iphone-ics-import">
+              <strong>実機スクリーンショット配置枠（iPhone）</strong>
+              <span>メール添付の .ics を開いて「すべてを追加」を押す画面</span>
+              <code>guide/iphone-ics-import.png</code>
+            </div>
+          </figure>
+        </div>
+      </details>
     </section>
 
     <nav class="cross-links" aria-label="関連ページ">
