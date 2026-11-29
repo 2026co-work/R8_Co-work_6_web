@@ -325,3 +325,13 @@ html.is-embedded .cross-links { display: none; }
 .cal-subbranch .cal-branch-body {
   padding: 4px 12px 12px;
 }
+.pc-tip {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--wine);
+  font-weight: 600;
+}
+@media (prefers-color-scheme: dark) {
+  .pc-tip { color: #f4a8b8; }
+}
