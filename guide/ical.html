@@ -10,7 +10,7 @@
 <body>
   <main class="guide-wrap">
     <div class="guide-topbar">
-      <a href="../#calendar" class="back-link">← 行事予定に戻る</a>
+      <a href="../#calendar" class="back-link js-back-link">← 戻る</a>
       <span class="guide-badge">ガイド / .icsの使い方</span>
     </div>
 
@@ -147,14 +147,22 @@
       </details>
     </section>
 
-    <nav class="cross-links" aria-label="関連ページ">
-      <a href="../#calendar" class="primary">行事予定を開く</a>
-      <a href="../#timetable">時間割を開く</a>
+    <nav class="cross-links" aria-label="戻る">
+      <a href="../#calendar" class="primary js-back-link">← 戻る</a>
     </nav>
   </main>
 
   <script>
     (function () {
+      var backLinks = document.querySelectorAll('.js-back-link');
+      for (var i = 0; i < backLinks.length; i++) {
+        backLinks[i].addEventListener('click', function (e) {
+          if (history.length > 1 && document.referrer && document.referrer.indexOf(location.origin) === 0) {
+            e.preventDefault();
+            history.back();
+          }
+        });
+      }
       var btn = document.getElementById('copy-gcal-url-btn');
       var urlEl = document.getElementById('gcal-url');
       if (!btn || !urlEl) return;
