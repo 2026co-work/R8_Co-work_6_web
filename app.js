@@ -2181,7 +2181,7 @@ function calendar() {
 
   return `${heading('行事予定', '', actions)}
     <section class="panel calendar-panel">
-      <div class="calendar-filters" role="group" aria-label="年間予定の表示切替と移動">
+      <div class="calendar-filters${calendarViewMode === 'list' ? ' is-sticky-list' : ''}" role="group" aria-label="年間予定の表示切替と移動">
         <div class="cal-view-tabs" role="tablist" aria-label="表示形式">
           <button type="button" class="cal-view-tab${calendarViewMode === 'month' ? ' is-active' : ''}" data-cal-view="month" role="tab" aria-selected="${calendarViewMode === 'month' ? 'true' : 'false'}">カレンダー</button>
           <button type="button" class="cal-view-tab${calendarViewMode === 'list' ? ' is-active' : ''}" data-cal-view="list" role="tab" aria-selected="${calendarViewMode === 'list' ? 'true' : 'false'}">イベント一覧</button>
