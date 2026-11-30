@@ -1169,3 +1169,7 @@ details.timetable-controls[open]{box-shadow:none}
 .appendix-guide-card{max-width:680px;height:min(84vh,720px)}
 .appendix-guide-body{padding:8px 14px;display:flex;flex-direction:column;flex:1;min-height:0}
 .appendix-guide-frame{width:100%;flex:1;min-height:360px;border:0;border-radius:8px;background:transparent}
+.theme-toggle .theme-icon{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.theme-toggle .theme-icon[data-icon="moon"] svg{transform:translate(1px,-0.5px)}
+.theme-toggle .theme-icon[data-icon="monitor"] svg{transform:translateY(0.5px)}
+details.timetable-controls:not([open]) .filter-summary{margin-bottom:0}
