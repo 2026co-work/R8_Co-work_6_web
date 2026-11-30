@@ -1182,3 +1182,9 @@ details.timetable-controls:not([open]) .filter-summary{margin-bottom:0}
 @media(max-width:480px){
   #ical-preview-calendar .cal-month-cell{min-height:46px;padding:4px 2px}
 }
+.calendar-filters.is-sticky-list{position:sticky;top:0;z-index:15;background:var(--surface,#fff);padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+[data-theme="dark"] .calendar-filters.is-sticky-list{background:var(--bg,#11141c)}
+.calendar-timeline .calendar-term-divider,.calendar-timeline .calendar-event-item{scroll-margin-top:96px}
+@media(max-width:760px){
+  .calendar-filters.is-sticky-list{padding-left:44px}
+}
