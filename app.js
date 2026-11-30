@@ -2025,6 +2025,25 @@ function renderMonthCalendarGrid(config = {}) {
       const sDay = String(subDay.substituteDay || '月').replace(/曜日$/, '');
       detailItems.push(`<span class="badge blue">${escapeHTML(`${sDay}曜日授業を実施`)}${subDay.note ? `（${escapeHTML(subDay.note)}）` : ''}</span>`);
     }
+    if (scheduleOverlay && Array.isArray(scheduleOverlay.lessons)) {
+      const { lessons, mode, startDate, endDate, holidaySet, subMap } = scheduleOverlay;
+      const inRange = (!startDate || ds >= startDate) && (!endDate || ds <= endDate);
+      if (inRange) {
+        let effDow = 0;
+        if (mode === 'simple') {
+          if (dow >= 1 && dow <= 5) effDow = dow;
+        } else {
+          const subEntry = subMap?.get(ds);
+          if (subEntry) effDow = subEntry.effectiveDay;
+          else if (dow >= 1 && dow <= 5 && !holidaySet?.has(ds)) effDow = dow;
+        }
+        if (effDow >= 1 && effDow <= 5) {
+          for (const l of lessons.filter(item => item.dayOfWeek === effDow)) {
+            detailItems.push(`<span class="badge gray">${escapeHTML(`${l.period}限 ${l.subjectName}`)}</span>`);
+          }
+        }
+      }
+    }
     const weekText = weekInfo
       ? (weekInfo.isSpare ? '予備日' : `${weekInfo.term} ${weekInfo.dayLabel}曜 第${weekInfo.weekNum}週${weekInfo.isSubstituted ? '（振替）' : ''}`)
       : (isHoliday ? '休業日' : (isWeekend ? '週末・休業日' : '授業日外'));
@@ -2134,18 +2153,37 @@ function calendar() {
     })
   ].sort((a, b) => String(a.sortDate).localeCompare(String(b.sortDate)));
 
-  const zenkiEntries = timelineEntries.filter(x => !x.isKouki);
-  const koukiEntries = timelineEntries.filter(x => x.isKouki);
-  const groupedListParts = [];
-  if (zenkiEntries.length > 0) {
-    groupedListParts.push('<li class="calendar-term-divider" id="cal-anchor-zenki">前期（4月〜9月）</li>');
-    groupedListParts.push(...zenkiEntries.map(x => x.html));
-  }
-  if (koukiEntries.length > 0) {
-    groupedListParts.push('<li class="calendar-term-divider" id="cal-anchor-kouki">後期（9月〜3月）</li>');
-    groupedListParts.push(...koukiEntries.map(x => x.html));
-  }
-  const eventRows = groupedListParts.join('');
+  const upcomingEntries = timelineEntries.filter(x => x.sortDate >= todayStr);
+  const pastEntries = timelineEntries.filter(x => x.sortDate < todayStr);
+  const buildTermRows = (entries, includeAnchors = true) => {
+    const zenki = entries.filter(x => !x.isKouki);
+    const kouki = entries.filter(x => x.isKouki);
+    const parts = [];
+    if (zenki.length > 0) {
+      parts.push(`<li class="calendar-term-divider"${includeAnchors ? ' id="cal-anchor-zenki"' : ''}>前期（4月〜9月）</li>`);
+      parts.push(...zenki.map(x => x.html));
+    }
+    if (kouki.length > 0) {
+      parts.push(`<li class="calendar-term-divider"${includeAnchors ? ' id="cal-anchor-kouki"' : ''}>後期（9月〜3月）</li>`);
+      parts.push(...kouki.map(x => x.html));
+    }
+    return parts.join('');
+  };
+  const upcomingZenkiCount = upcomingEntries.filter(x => !x.isKouki).length;
+  const upcomingKoukiCount = upcomingEntries.filter(x => x.isKouki).length;
+  const upcomingRows = upcomingEntries.length
+    ? buildTermRows(upcomingEntries, true)
+    : '<li class="calendar-event-item"><span class="calendar-event-title">本日以降の予定はありません。</span></li>';
+  const pastRows = pastEntries.length
+    ? buildTermRows(pastEntries, false).replace(
+        '<li class="calendar-term-divider">前期（4月〜9月）</li>',
+        `<li class="calendar-term-divider"${upcomingZenkiCount === 0 ? ' id="cal-anchor-zenki"' : ''}>前期（4月〜9月）</li>`
+      ).replace(
+        '<li class="calendar-term-divider">後期（9月〜3月）</li>',
+        `<li class="calendar-term-divider"${upcomingKoukiCount === 0 ? ' id="cal-anchor-kouki"' : ''}>後期（9月〜3月）</li>`
+      )
+    : '';
+  const eventRows = upcomingRows;
 
   const zenkiPdfUrl = normalizeAkashiUrl(data.meta?.zenkiPdfUrl, '');
   const koukiPdfUrl = normalizeAkashiUrl(data.meta?.koukiPdfUrl, '');
@@ -2158,7 +2196,7 @@ function calendar() {
 
   const mainBodyHtml = calendarViewMode === 'month'
     ? renderCalendarMonthGrid(events, subs, todayStr)
-    : `<div class="calendar-events" id="calendar-events"><ul class="calendar-timeline" id="calendar-timeline-list">${eventRows || '<li class="calendar-event-item"><span class="calendar-event-title">該当する行事はありません。</span></li>'}</ul></div>`;
+    : `<div class="calendar-events" id="calendar-events"><ul class="calendar-timeline" id="calendar-timeline-list">${eventRows}</ul>${pastRows ? `<details class="calendar-past-details" id="cal-past-details"><summary>過去の行事を表示（${pastEntries.length}件）</summary><ul class="calendar-timeline">${pastRows}</ul></details>` : ''}</div>`;
 
   return `${heading('行事予定', '', actions)}
     <section class="panel calendar-panel">
@@ -3043,7 +3081,9 @@ async function renderIcalPreviewBody() {
     lessonWeeksMap: (wantCalendar || icalModalState.mode === 'calendar') ? lessonWeeksMap : null,
     scheduleOverlay,
     navAttr: 'data-ical-month',
-    viewId: 'ical-preview-calendar'
+    viewId: 'ical-preview-calendar',
+    selectable: true,
+    selectedDate: icalModalState.selectedDate || ''
   });
 
   bodyEl.innerHTML = `
@@ -3103,6 +3143,14 @@ async function renderIcalPreviewBody() {
         icalModalState.month = next.getUTCMonth() + 1;
       }
       renderIcalPreviewBody();
+    });
+  });
+  bodyEl.querySelectorAll?.('#ical-preview-calendar [data-cal-select]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset?.calSelect) {
+        icalModalState.selectedDate = btn.dataset.calSelect;
+        renderIcalPreviewBody();
+      }
     });
   });
 }
@@ -4047,7 +4095,11 @@ function render() {
             || Array.from(list.querySelectorAll('.calendar-event-item[data-date]'))
             .find(li => (li.dataset?.date || '') >= todayStr && li.style?.display !== 'none');
         }
-        anchor?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+        if (anchor) {
+          const pastDetails = anchor.closest?.('#cal-past-details');
+          if (pastDetails) pastDetails.open = true;
+          anchor.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+        }
       });
     });
     document.querySelectorAll('[data-cal-select]').forEach(btn => {
