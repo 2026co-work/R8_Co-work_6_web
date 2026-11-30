@@ -1182,9 +1182,3 @@ details.timetable-controls:not([open]) .filter-summary{margin-bottom:0}
 @media(max-width:480px){
   #ical-preview-calendar .cal-month-cell{min-height:46px;padding:4px 2px}
 }
-.calendar-past-details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-.calendar-past-details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);padding:6px 4px;list-style:none}
-.calendar-past-details summary::-webkit-details-marker{display:none}
-.calendar-past-details summary::before{content:"▶ ";font-size:11px;color:var(--wine)}
-.calendar-past-details[open] summary::before{content:"▼ "}
-[data-theme="dark"] .calendar-past-details summary::before{color:#f4a8b8}
