@@ -1613,7 +1613,13 @@ function renderTextTileIcon(text) {
   for (const ch of clean) {
     effLen += /[\u0020-\u007e]/.test(ch) ? 0.9 : 1.6;
   }
-  const sizeCls = effLen <= 3.2 ? 'size-xl' : (effLen <= 5.2 ? 'size-lg' : (effLen <= 8.5 ? 'size-md' : 'size-sm'));
+  if (/^[A-Za-z0-9]+$/.test(clean) && clean.length >= 7 && clean.length <= 10) {
+    const camel = clean.replace(/([a-z0-9])([A-Z])/g, '$1\n$2');
+    if (camel !== clean) {
+      return `<span class="dial-text-icon size-balanced" aria-hidden="true">${escapeHTML(camel)}</span>`;
+    }
+  }
+  const sizeCls = effLen <= 3.2 ? 'size-xl' : (effLen <= 5.2 ? 'size-lg' : (effLen <= 7.2 ? 'size-md' : 'size-sm'));
   return `<span class="dial-text-icon ${sizeCls}" aria-hidden="true">${escapeHTML(clean)}</span>`;
 }
 
@@ -1624,6 +1630,13 @@ function renderDialVisual(item) {
   }
   if (item.brandIcon) {
     return icon(item.brandIcon);
+  }
+  const host = getUrlHostname(item.url);
+  if (host === 'mail.google.com') {
+    return icon('mail');
+  }
+  if (host === 'drive.google.com') {
+    return renderTextTileIcon('gdrive');
   }
   return renderFavicon(item.url, item.name);
 }
