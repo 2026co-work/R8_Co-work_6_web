@@ -386,8 +386,22 @@ function computeAcademicLessonWeeks(cal = calendarData || FALLBACK_CALENDAR) {
         const e = ev?.endDate || s;
         return s && ds >= s && ds <= e;
       });
+      const officialOverride = cal.officialWeeks && typeof cal.officialWeeks === 'object' ? cal.officialWeeks[ds] : null;
       const isSpare = dayEvents.some(ev => String(ev?.title || '').includes('予備日'));
-      if (isSpare) {
+      if (officialOverride && typeof officialOverride === 'object') {
+        const eff = Number(officialOverride.effectiveDay) || (sub ? sub.effectiveDay : dow);
+        const wNum = Number(officialOverride.weekNum) || 0;
+        if (eff >= 1 && eff <= 5 && wNum > 0) counts[eff] = wNum;
+        map.set(ds, {
+          term: term.name,
+          termKey: term.key,
+          effectiveDay: eff >= 1 && eff <= 5 ? eff : undefined,
+          dayLabel: officialOverride.dayLabel || DAYS[(eff || dow) - 1] || '',
+          weekNum: wNum,
+          isSubstituted: Boolean(sub || officialOverride.isSubstituted),
+          isSpare: Boolean(isSpare || officialOverride.isSpare)
+        });
+      } else if (isSpare) {
         map.set(ds, { term: term.name, termKey: term.key, isSpare: true, isSubstituted: false, dayLabel: DAYS[dow - 1] || '', weekNum: 0 });
       } else if (sub) {
         counts[sub.effectiveDay] = Math.min(term.maxWeeks, counts[sub.effectiveDay] + 1);
@@ -402,7 +416,9 @@ function computeAcademicLessonWeeks(cal = calendarData || FALLBACK_CALENDAR) {
         });
       } else if (dow >= 1 && dow <= 5) {
         const isNoClass = dayEvents.some(ev =>
-          ev.hasClasses === false || ['holiday', 'vacation', 'break', 'exam'].includes(ev.type)
+          ev.hasClasses === false
+          || ['holiday', 'vacation', 'break', 'exam'].includes(ev.type)
+          || /【授業なし】|授業なし|予備日/.test(String(ev?.title || ''))
         );
         if (!isNoClass) {
           counts[dow] = Math.min(term.maxWeeks, counts[dow] + 1);
