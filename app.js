@@ -33,6 +33,7 @@ const icons = {
   grid:'M4 4h7v7H4Zm9 0h7v7h-7ZM4 13h7v7H4Zm9 0h7v7h-7Z',
   rotate:'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5',
   clipboardList:'M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1ZM8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2M9 12h6M9 16h4',
+  mail:'M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2 8 5 8-5',
   lmsScreen:'M3 5h18v12H3Zm5 16h8m-4-4v4M7.5 9l1.8 4.5L12 10l2.7 3.5L16.5 9',
   libraryBooks:'M4 19.5V5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 19.5ZM9 4h5v16H9M14 5l4.5-.8L20 19l-4.5.8Z',
   train:'M7 4h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM4 11h16M8.5 15h.01M15.5 15h.01M8 18l-2 3M16 18l2 3',
@@ -1283,6 +1284,7 @@ function getResolvedLinks(selection = studentSelection, state = loadLinksState()
       usesDynamicSyllabusUrl: Boolean(def.dynamicSyllabus && !ov.url),
       brand: !ov.url ? (def.brand || '') : '',
       brandIcon: !ov.url ? (def.brandIcon || '') : '',
+      iconText: typeof ov.iconText === 'string' ? ov.iconText : (!ov.url ? (def.iconText || '') : ''),
       custom: false,
     };
     canonical.push(item);
