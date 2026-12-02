@@ -371,5 +371,612 @@
       "hasClasses": false,
       "type": "holiday"
     }
-  ]
+  ],
+  "officialWeeks": {
+    "2026-04-07": {
+      "dayLabel": "火",
+      "weekNum": 1
+    },
+    "2026-04-08": {
+      "dayLabel": "水",
+      "weekNum": 1
+    },
+    "2026-04-09": {
+      "dayLabel": "木",
+      "weekNum": 1
+    },
+    "2026-04-10": {
+      "dayLabel": "金",
+      "weekNum": 1
+    },
+    "2026-04-13": {
+      "dayLabel": "月",
+      "weekNum": 1
+    },
+    "2026-04-14": {
+      "dayLabel": "火",
+      "weekNum": 2
+    },
+    "2026-04-15": {
+      "dayLabel": "水",
+      "weekNum": 2
+    },
+    "2026-04-17": {
+      "dayLabel": "金",
+      "weekNum": 2
+    },
+    "2026-04-20": {
+      "dayLabel": "月",
+      "weekNum": 2
+    },
+    "2026-04-21": {
+      "dayLabel": "火",
+      "weekNum": 3
+    },
+    "2026-04-22": {
+      "dayLabel": "水",
+      "weekNum": 3
+    },
+    "2026-04-23": {
+      "dayLabel": "木",
+      "weekNum": 2
+    },
+    "2026-04-24": {
+      "dayLabel": "金",
+      "weekNum": 3
+    },
+    "2026-04-27": {
+      "dayLabel": "月",
+      "weekNum": 3
+    },
+    "2026-04-28": {
+      "dayLabel": "水",
+      "weekNum": 4,
+      "isSubstituted": true
+    },
+    "2026-04-30": {
+      "dayLabel": "木",
+      "weekNum": 3
+    },
+    "2026-05-01": {
+      "dayLabel": "金",
+      "weekNum": 4
+    },
+    "2026-05-07": {
+      "dayLabel": "木",
+      "weekNum": 4
+    },
+    "2026-05-08": {
+      "dayLabel": "月",
+      "weekNum": 4,
+      "isSubstituted": true
+    },
+    "2026-05-11": {
+      "dayLabel": "月",
+      "weekNum": 5
+    },
+    "2026-05-12": {
+      "dayLabel": "火",
+      "weekNum": 4
+    },
+    "2026-05-13": {
+      "dayLabel": "水",
+      "weekNum": 5
+    },
+    "2026-05-14": {
+      "dayLabel": "木",
+      "weekNum": 5
+    },
+    "2026-05-15": {
+      "dayLabel": "金",
+      "weekNum": 5
+    },
+    "2026-05-18": {
+      "dayLabel": "月",
+      "weekNum": 6
+    },
+    "2026-05-19": {
+      "dayLabel": "火",
+      "weekNum": 5
+    },
+    "2026-05-20": {
+      "dayLabel": "水",
+      "weekNum": 6
+    },
+    "2026-05-21": {
+      "dayLabel": "木",
+      "weekNum": 6
+    },
+    "2026-05-22": {
+      "dayLabel": "金",
+      "weekNum": 6
+    },
+    "2026-05-25": {
+      "dayLabel": "月",
+      "weekNum": 7
+    },
+    "2026-05-26": {
+      "dayLabel": "火",
+      "weekNum": 6
+    },
+    "2026-05-27": {
+      "dayLabel": "水",
+      "weekNum": 7
+    },
+    "2026-05-28": {
+      "dayLabel": "木",
+      "weekNum": 7
+    },
+    "2026-05-29": {
+      "dayLabel": "金",
+      "weekNum": 7
+    },
+    "2026-06-01": {
+      "dayLabel": "月",
+      "weekNum": 8
+    },
+    "2026-06-02": {
+      "dayLabel": "火",
+      "weekNum": 7
+    },
+    "2026-06-03": {
+      "dayLabel": "水",
+      "weekNum": 8
+    },
+    "2026-06-04": {
+      "dayLabel": "木",
+      "weekNum": 8
+    },
+    "2026-06-05": {
+      "dayLabel": "金",
+      "weekNum": 8
+    },
+    "2026-06-08": {
+      "dayLabel": "月",
+      "weekNum": 9
+    },
+    "2026-06-09": {
+      "dayLabel": "火",
+      "weekNum": 8
+    },
+    "2026-06-10": {
+      "dayLabel": "水",
+      "weekNum": 9
+    },
+    "2026-06-11": {
+      "dayLabel": "木",
+      "weekNum": 9
+    },
+    "2026-06-12": {
+      "dayLabel": "金",
+      "weekNum": 9
+    },
+    "2026-06-15": {
+      "dayLabel": "月",
+      "weekNum": 10
+    },
+    "2026-06-16": {
+      "dayLabel": "火",
+      "weekNum": 9
+    },
+    "2026-06-17": {
+      "dayLabel": "水",
+      "weekNum": 10
+    },
+    "2026-06-18": {
+      "dayLabel": "木",
+      "weekNum": 10
+    },
+    "2026-06-19": {
+      "dayLabel": "金",
+      "weekNum": 10
+    },
+    "2026-06-22": {
+      "dayLabel": "月",
+      "weekNum": 11
+    },
+    "2026-06-23": {
+      "dayLabel": "火",
+      "weekNum": 10
+    },
+    "2026-06-24": {
+      "dayLabel": "水",
+      "weekNum": 11
+    },
+    "2026-06-25": {
+      "dayLabel": "木",
+      "weekNum": 11
+    },
+    "2026-06-26": {
+      "dayLabel": "金",
+      "weekNum": 11
+    },
+    "2026-06-29": {
+      "dayLabel": "月",
+      "weekNum": 12
+    },
+    "2026-06-30": {
+      "dayLabel": "火",
+      "weekNum": 11
+    },
+    "2026-07-01": {
+      "dayLabel": "水",
+      "weekNum": 12
+    },
+    "2026-07-02": {
+      "dayLabel": "木",
+      "weekNum": 12
+    },
+    "2026-07-03": {
+      "dayLabel": "金",
+      "weekNum": 12
+    },
+    "2026-07-06": {
+      "dayLabel": "月",
+      "weekNum": 13
+    },
+    "2026-07-07": {
+      "dayLabel": "火",
+      "weekNum": 12
+    },
+    "2026-07-08": {
+      "dayLabel": "水",
+      "weekNum": 13
+    },
+    "2026-07-09": {
+      "dayLabel": "木",
+      "weekNum": 13
+    },
+    "2026-07-10": {
+      "dayLabel": "金",
+      "weekNum": 13
+    },
+    "2026-07-13": {
+      "dayLabel": "月",
+      "weekNum": 14
+    },
+    "2026-07-14": {
+      "dayLabel": "火",
+      "weekNum": 13
+    },
+    "2026-07-15": {
+      "dayLabel": "水",
+      "weekNum": 14
+    },
+    "2026-07-16": {
+      "dayLabel": "木",
+      "weekNum": 14
+    },
+    "2026-07-17": {
+      "dayLabel": "金",
+      "weekNum": 14
+    },
+    "2026-07-21": {
+      "dayLabel": "火",
+      "weekNum": 14
+    },
+    "2026-07-22": {
+      "dayLabel": "水",
+      "weekNum": 15
+    },
+    "2026-07-23": {
+      "dayLabel": "木",
+      "weekNum": 15
+    },
+    "2026-07-24": {
+      "dayLabel": "金",
+      "weekNum": 15
+    },
+    "2026-07-27": {
+      "dayLabel": "月",
+      "weekNum": 15
+    },
+    "2026-07-28": {
+      "dayLabel": "火",
+      "weekNum": 15
+    },
+    "2026-09-24": {
+      "dayLabel": "木",
+      "weekNum": 1
+    },
+    "2026-09-25": {
+      "dayLabel": "金",
+      "weekNum": 1
+    },
+    "2026-09-28": {
+      "dayLabel": "月",
+      "weekNum": 1
+    },
+    "2026-09-29": {
+      "dayLabel": "火",
+      "weekNum": 1
+    },
+    "2026-09-30": {
+      "dayLabel": "水",
+      "weekNum": 1
+    },
+    "2026-10-01": {
+      "dayLabel": "木",
+      "weekNum": 2
+    },
+    "2026-10-02": {
+      "dayLabel": "金",
+      "weekNum": 2
+    },
+    "2026-10-05": {
+      "dayLabel": "月",
+      "weekNum": 2
+    },
+    "2026-10-06": {
+      "dayLabel": "火",
+      "weekNum": 2
+    },
+    "2026-10-07": {
+      "dayLabel": "水",
+      "weekNum": 2
+    },
+    "2026-10-08": {
+      "dayLabel": "木",
+      "weekNum": 3
+    },
+    "2026-10-09": {
+      "dayLabel": "金",
+      "weekNum": 3
+    },
+    "2026-10-13": {
+      "dayLabel": "火",
+      "weekNum": 3
+    },
+    "2026-10-14": {
+      "dayLabel": "水",
+      "weekNum": 3
+    },
+    "2026-10-15": {
+      "dayLabel": "木",
+      "weekNum": 4
+    },
+    "2026-10-16": {
+      "dayLabel": "金",
+      "weekNum": 4
+    },
+    "2026-10-19": {
+      "dayLabel": "月",
+      "weekNum": 3
+    },
+    "2026-10-20": {
+      "dayLabel": "火",
+      "weekNum": 4
+    },
+    "2026-10-21": {
+      "dayLabel": "水",
+      "weekNum": 4
+    },
+    "2026-10-26": {
+      "dayLabel": "月",
+      "weekNum": 4
+    },
+    "2026-10-27": {
+      "dayLabel": "火",
+      "weekNum": 5
+    },
+    "2026-10-28": {
+      "dayLabel": "水",
+      "weekNum": 5
+    },
+    "2026-10-29": {
+      "dayLabel": "木",
+      "weekNum": 5
+    },
+    "2026-11-04": {
+      "dayLabel": "月",
+      "weekNum": 5,
+      "isSubstituted": true
+    },
+    "2026-11-05": {
+      "dayLabel": "木",
+      "weekNum": 6
+    },
+    "2026-11-06": {
+      "dayLabel": "金",
+      "weekNum": 5
+    },
+    "2026-11-09": {
+      "dayLabel": "月",
+      "weekNum": 6
+    },
+    "2026-11-10": {
+      "dayLabel": "火",
+      "weekNum": 6
+    },
+    "2026-11-11": {
+      "dayLabel": "水",
+      "weekNum": 6
+    },
+    "2026-11-12": {
+      "dayLabel": "木",
+      "weekNum": 7
+    },
+    "2026-11-13": {
+      "dayLabel": "金",
+      "weekNum": 6
+    },
+    "2026-11-16": {
+      "dayLabel": "月",
+      "weekNum": 7
+    },
+    "2026-11-17": {
+      "dayLabel": "火",
+      "weekNum": 7
+    },
+    "2026-11-18": {
+      "dayLabel": "水",
+      "weekNum": 7
+    },
+    "2026-11-24": {
+      "dayLabel": "火",
+      "weekNum": 8
+    },
+    "2026-11-25": {
+      "dayLabel": "月",
+      "weekNum": 8,
+      "isSubstituted": true
+    },
+    "2026-11-26": {
+      "dayLabel": "木",
+      "weekNum": 8
+    },
+    "2026-11-27": {
+      "dayLabel": "金",
+      "weekNum": 7
+    },
+    "2026-11-30": {
+      "dayLabel": "月",
+      "weekNum": 9
+    },
+    "2026-12-01": {
+      "dayLabel": "火",
+      "weekNum": 9
+    },
+    "2026-12-02": {
+      "dayLabel": "水",
+      "weekNum": 8
+    },
+    "2026-12-03": {
+      "dayLabel": "木",
+      "weekNum": 9
+    },
+    "2026-12-04": {
+      "dayLabel": "金",
+      "weekNum": 8
+    },
+    "2026-12-07": {
+      "dayLabel": "月",
+      "weekNum": 10
+    },
+    "2026-12-08": {
+      "dayLabel": "火",
+      "weekNum": 10
+    },
+    "2026-12-09": {
+      "dayLabel": "水",
+      "weekNum": 9
+    },
+    "2026-12-10": {
+      "dayLabel": "木",
+      "weekNum": 10
+    },
+    "2026-12-11": {
+      "dayLabel": "金",
+      "weekNum": 9
+    },
+    "2026-12-14": {
+      "dayLabel": "月",
+      "weekNum": 11
+    },
+    "2026-12-15": {
+      "dayLabel": "火",
+      "weekNum": 11
+    },
+    "2026-12-16": {
+      "dayLabel": "水",
+      "weekNum": 10
+    },
+    "2026-12-17": {
+      "dayLabel": "木",
+      "weekNum": 11
+    },
+    "2026-12-18": {
+      "dayLabel": "金",
+      "weekNum": 10
+    },
+    "2026-12-21": {
+      "dayLabel": "月",
+      "weekNum": 12
+    },
+    "2026-12-22": {
+      "dayLabel": "火",
+      "weekNum": 12
+    },
+    "2026-12-23": {
+      "dayLabel": "水",
+      "weekNum": 11
+    },
+    "2026-12-24": {
+      "dayLabel": "木",
+      "weekNum": 12
+    },
+    "2026-12-25": {
+      "dayLabel": "金",
+      "weekNum": 11
+    },
+    "2027-01-05": {
+      "dayLabel": "火",
+      "weekNum": 13
+    },
+    "2027-01-06": {
+      "dayLabel": "水",
+      "weekNum": 12
+    },
+    "2027-01-07": {
+      "dayLabel": "木",
+      "weekNum": 13
+    },
+    "2027-01-08": {
+      "dayLabel": "金",
+      "weekNum": 12
+    },
+    "2027-01-12": {
+      "dayLabel": "月",
+      "weekNum": 13,
+      "isSubstituted": true
+    },
+    "2027-01-13": {
+      "dayLabel": "水",
+      "weekNum": 13
+    },
+    "2027-01-15": {
+      "dayLabel": "金",
+      "weekNum": 13
+    },
+    "2027-01-18": {
+      "dayLabel": "月",
+      "weekNum": 14
+    },
+    "2027-01-19": {
+      "dayLabel": "火",
+      "weekNum": 14
+    },
+    "2027-01-20": {
+      "dayLabel": "水",
+      "weekNum": 14
+    },
+    "2027-01-21": {
+      "dayLabel": "木",
+      "weekNum": 14
+    },
+    "2027-01-22": {
+      "dayLabel": "金",
+      "weekNum": 14
+    },
+    "2027-01-25": {
+      "dayLabel": "月",
+      "weekNum": 15
+    },
+    "2027-01-26": {
+      "dayLabel": "火",
+      "weekNum": 15
+    },
+    "2027-01-27": {
+      "dayLabel": "水",
+      "weekNum": 15
+    },
+    "2027-01-28": {
+      "dayLabel": "木",
+      "weekNum": 15
+    },
+    "2027-01-29": {
+      "dayLabel": "金",
+      "weekNum": 15
+    }
+  }
 }
