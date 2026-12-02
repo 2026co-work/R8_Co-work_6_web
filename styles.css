@@ -1183,6 +1183,13 @@ details.timetable-controls:not([open]) .filter-summary{margin-bottom:0}
   #ical-preview-calendar .cal-month-cell{min-height:46px;padding:4px 2px}
 }
 .calendar-filters.is-sticky-list{position:sticky;top:0;z-index:15;background:var(--surface,#fff);padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.dial-text-icon{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:3px;font-weight:800;letter-spacing:-.02em;line-height:1.12;text-align:center;word-break:break-word;overflow-wrap:anywhere;user-select:none}
+.dial-text-icon.size-xl{font-size:14px}
+.dial-text-icon.size-lg{font-size:12px}
+.dial-text-icon.size-md{font-size:9.5px;line-height:1.08}
+.dial-text-icon.size-sm{font-size:8px;line-height:1.04}
+.preset-btn .dial-text-icon{width:22px;height:22px;padding:1px;border-radius:5px;background:var(--surface-subtle,#f3f4f6);font-size:8px;line-height:1;flex-shrink:0}
+[data-theme="dark"] .preset-btn .dial-text-icon{background:#232838}
 [data-theme="dark"] .calendar-filters.is-sticky-list{background:var(--bg,#11141c)}
 .calendar-timeline .calendar-term-divider,.calendar-timeline .calendar-event-item{scroll-margin-top:96px}
 @media(max-width:760px){

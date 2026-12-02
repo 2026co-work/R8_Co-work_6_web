@@ -1131,14 +1131,14 @@ function renderCafeteriaSummary(currentDate) {
 }
 
 const DEFAULT_LINKS = [
-  { id: 'default:syllabus', name: 'シラバス', dynamicSyllabus: true, brand: 'syllabus', brandIcon: 'book' },
-  { id: 'default:henkou', name: '授業変更リスト', url: MS365_PORTAL_URL, brand: 'henkou', brandIcon: 'clipboardList' },
+  { id: 'default:syllabus', name: 'シラバス', dynamicSyllabus: true, brand: 'syllabus', iconText: 'シラバス' },
+  { id: 'default:henkou', name: '授業変更リスト', url: MS365_PORTAL_URL, brand: 'henkou', iconText: '授変' },
   { id: 'default:teams', name: 'Teams', url: 'https://teams.microsoft.com/v2/' },
   { id: 'default:classroom', name: 'Classroom', url: 'https://classroom.google.com/u/0/h' },
-  { id: 'default:webclass', name: 'WebClass', url: 'https://webclass.kosen-k.go.jp/webclass/login.php?auth_mode=SAML', brand: 'webclass', brandIcon: 'lmsScreen' },
-  { id: 'default:physics', name: '物理', fullName: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', brand: 'physics', brandIcon: 'atom', maxGrade: 2 },
-  { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', brandIcon: 'libraryBooks' },
-  { id: 'default:jr', name: 'JR神戸線走行位置', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', brandIcon: 'train' },
+  { id: 'default:webclass', name: 'WebClass', url: 'https://webclass.kosen-k.go.jp/webclass/login.php?auth_mode=SAML', brand: 'webclass', iconText: 'WebClass' },
+  { id: 'default:physics', name: '物理', fullName: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', brand: 'physics', iconText: '物理', maxGrade: 2 },
+  { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', iconText: '図書' },
+  { id: 'default:jr', name: 'JR神戸線走行位置', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', iconText: 'JR' },
   { id: 'default:sanyo', name: '山陽電車', fullName: '山陽電車 遅延証明書', url: 'https://www.sanyo-railway.co.jp/railway/delay/index.html' },
 ];
 const DEFAULT_LINK_IDS = new Set(DEFAULT_LINKS.map(d => d.id));
@@ -1211,6 +1211,7 @@ function loadLinksState() {
           const clean = {};
           if (typeof ov.name === 'string' && ov.name.trim()) clean.name = ov.name.trim();
           if (typeof ov.url === 'string' && isValidHttpUrl(ov.url)) clean.url = ov.url.trim();
+          if (typeof ov.iconText === 'string') clean.iconText = ov.iconText.trim().slice(0, 16);
           if (Object.keys(clean).length > 0) overrides[id] = clean;
         }
       }
@@ -1399,7 +1400,16 @@ function addMyLink(link) {
   if (!link.id && resolved.some(l => normalizeLinkUrl(l.url) === normalizeLinkUrl(v.url))) {
     return { success: false, error: 'このURLはすでに登録されています。' };
   }
-  const newItem = { id: link.id || `custom-${Date.now()}-${++myLinkSeq}`, name: v.name, url: v.url, custom: true };
+  const iconText = typeof link.iconText === 'string' ? link.iconText.trim().slice(0, 16) : '';
+  const brandIcon = typeof link.brandIcon === 'string' ? link.brandIcon.trim() : '';
+  const newItem = {
+    id: link.id || `custom-${Date.now()}-${++myLinkSeq}`,
+    name: v.name,
+    url: v.url,
+    custom: true,
+    ...(iconText ? { iconText } : {}),
+    ...(brandIcon ? { brandIcon } : {})
+  };
   state.custom.push(newItem);
   if (state.order.length > 0) {
     state.order.push(newItem.id);
@@ -1427,21 +1437,28 @@ function updateMyLink(id, link) {
     return { success: false, error: 'このURLはすでに登録されています。' };
   }
 
+  const iconText = typeof link?.iconText === 'string' ? link.iconText.trim().slice(0, 16) : undefined;
   if (isDef && defItem) {
     const ov = {};
     if (v.name !== defItem.name) ov.name = v.name;
     const defaultUrl = defItem.dynamicSyllabus ? getSyllabusUrl(studentSelection) : defItem.url;
     if (normalizeLinkUrl(v.url) !== normalizeLinkUrl(defaultUrl)) ov.url = v.url;
+    if (iconText !== undefined && iconText !== (defItem.iconText || '')) ov.iconText = iconText;
     if (Object.keys(ov).length > 0) state.overrides[id] = ov;
     else delete state.overrides[id];
     const persisted = persistLinksState(state);
     if (!persisted.success) return persisted;
-    return { success: true, item: { id, name: v.name, url: v.url, isDefault: true } };
+    return { success: true, item: { id, name: v.name, url: v.url, ...(iconText !== undefined ? { iconText } : {}), isDefault: true } };
   }
 
   const idx = state.custom.findIndex(l => l.id === id);
   if (idx === -1) return { success: false, error: '対象のマイリンクが見つかりませんでした。' };
-  state.custom[idx] = { ...state.custom[idx], name: v.name, url: v.url };
+  const nextCustom = { ...state.custom[idx], name: v.name, url: v.url };
+  if (iconText !== undefined) {
+    if (iconText) nextCustom.iconText = iconText;
+    else delete nextCustom.iconText;
+  }
+  state.custom[idx] = nextCustom;
   const persisted = persistLinksState(state);
   if (!persisted.success) return persisted;
   return { success: true, item: state.custom[idx], links: state.custom };
@@ -1588,7 +1605,21 @@ function showToast(message, options = {}) {
   }
 }
 
+function renderTextTileIcon(text) {
+  const clean = String(text || '').trim();
+  let effLen = 0;
+  for (const ch of clean) {
+    effLen += /[\u0020-\u007e]/.test(ch) ? 0.9 : 1.6;
+  }
+  const sizeCls = effLen <= 3.2 ? 'size-xl' : (effLen <= 5.2 ? 'size-lg' : (effLen <= 8.5 ? 'size-md' : 'size-sm'));
+  return `<span class="dial-text-icon ${sizeCls}" aria-hidden="true">${escapeHTML(clean)}</span>`;
+}
+
 function renderDialVisual(item) {
+  const customText = typeof item.iconText === 'string' ? item.iconText.trim() : '';
+  if (customText) {
+    return renderTextTileIcon(customText);
+  }
   if (item.brandIcon) {
     return icon(item.brandIcon);
   }
@@ -2343,11 +2374,11 @@ function cafeteria() {
 function cafeteriaView() { return cafeteria(); }
 
 const PRESET_LINKS = [
-  { name: 'Gmail', url: 'https://mail.google.com/' },
-  { name: 'Google Drive', url: 'https://drive.google.com/' },
+  { name: 'Gmail', url: 'https://mail.google.com/', brandIcon: 'mail' },
+  { name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'gdrive' },
   { name: 'OneDrive', url: 'https://onedrive.live.com/' },
   { name: 'iCloud', url: 'https://www.icloud.com/' },
-  { name: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', minGrade: 3 },
+  { name: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', iconText: '物理', minGrade: 3 },
 ];
 
 function renderLinkEditorModal(resolvedLinks = []) {
@@ -2357,7 +2388,8 @@ function renderLinkEditorModal(resolvedLinks = []) {
     .filter(p => !p.minGrade || gradeNum >= p.minGrade)
     .map(p => {
       const added = existingUrls.has(normalizeLinkUrl(p.url));
-      return `<button type="button" class="preset-btn${added ? ' is-added' : ''}" data-preset-name="${escapeHTML(p.name)}" data-preset-url="${escapeHTML(p.url)}" ${added ? 'disabled aria-disabled="true"' : ''}>${renderFavicon(p.url, p.name)}<span>${escapeHTML(p.name)}${added ? '（済）' : ''}</span></button>`;
+      const pVisual = p.iconText ? renderTextTileIcon(p.iconText) : (p.brandIcon ? icon(p.brandIcon) : renderFavicon(p.url, p.name));
+      return `<button type="button" class="preset-btn${added ? ' is-added' : ''}" data-preset-name="${escapeHTML(p.name)}" data-preset-url="${escapeHTML(p.url)}" data-preset-icon-text="${escapeHTML(p.iconText || '')}" data-preset-brand-icon="${escapeHTML(p.brandIcon || '')}" ${added ? 'disabled aria-disabled="true"' : ''}>${pVisual}<span>${escapeHTML(p.name)}${added ? '（済）' : ''}</span></button>`;
     }).join('');
 
   return `<div class="data-preview-overlay" id="link-editor-modal" hidden data-export-exclude role="dialog" aria-modal="true" aria-labelledby="link-editor-title">
@@ -2370,6 +2402,7 @@ function renderLinkEditorModal(resolvedLinks = []) {
         <div class="data-preview-body">
           <label class="field">表示名<input type="text" id="mylink-name" name="name" maxlength="32" placeholder="例: Gmail" aria-label="リンク名" required autocomplete="off"></label>
           <label class="field">URL<input type="url" id="mylink-url" name="url" placeholder="https://..." aria-label="リンクURL" inputmode="url" autocapitalize="off" required autocomplete="off"><small class="field-hint" id="link-modal-syllabus-note" hidden>※ 空欄または初期URLのままにすると、所属設定（${escapeHTML(studentShortLabel())}）に合わせてシラバスURLが自動連動します。</small></label>
+          <label class="field">アイコン文字（任意・空欄で自動）<input type="text" id="mylink-icon-text" name="iconText" maxlength="16" placeholder="例: 課題 / Canvas / gdrive" aria-label="アイコン文字" autocomplete="off"></label>
           <p id="mylink-error" class="info-note link-modal-error" role="alert" hidden></p>
           <div class="link-modal-presets" id="link-modal-presets-wrap">
             <p class="link-modal-presets-label">よく使うサービスから1タップ追加</p>
@@ -2609,6 +2642,7 @@ function openLinkEditorModal(mode = 'add', id = '') {
   const titleEl = document.getElementById('link-editor-title');
   const nameIn = document.getElementById('mylink-name');
   const urlIn = document.getElementById('mylink-url');
+  const iconTextIn = document.getElementById('mylink-icon-text');
   const errEl = document.getElementById('mylink-error');
   const delBtn = document.getElementById('link-modal-delete-btn');
   const submitBtn = document.getElementById('mylink-add-btn');
@@ -2628,6 +2662,7 @@ function openLinkEditorModal(mode = 'add', id = '') {
     if (titleEl) titleEl.textContent = 'リンクを編集';
     if (nameIn) nameIn.value = item.name;
     if (urlIn) urlIn.value = item.url;
+    if (iconTextIn) iconTextIn.value = item.iconText || '';
     if (delBtn) {
       delBtn.hidden = false;
       delBtn.textContent = item.isDefault ? '非表示にする' : '削除';
@@ -2639,6 +2674,7 @@ function openLinkEditorModal(mode = 'add', id = '') {
     if (titleEl) titleEl.textContent = 'リンクを追加';
     if (nameIn) nameIn.value = '';
     if (urlIn) urlIn.value = '';
+    if (iconTextIn) iconTextIn.value = '';
     if (delBtn) delBtn.hidden = true;
     if (submitBtn) submitBtn.textContent = '追加';
     if (presetsWrap) presetsWrap.hidden = false;
@@ -4034,11 +4070,12 @@ function render() {
       e.preventDefault();
       const nameInput = document.getElementById('mylink-name');
       const urlInput = document.getElementById('mylink-url');
+      const iconTextInput = document.getElementById('mylink-icon-text');
       const errEl = document.getElementById('mylink-error');
       const isEdit = linkModalMode === 'edit' && Boolean(editingMyLinkId);
       const res = isEdit
-        ? updateMyLink(editingMyLinkId, { name: nameInput?.value, url: urlInput?.value })
-        : addMyLink({ name: nameInput?.value, url: urlInput?.value });
+        ? updateMyLink(editingMyLinkId, { name: nameInput?.value, url: urlInput?.value, iconText: iconTextInput?.value })
+        : addMyLink({ name: nameInput?.value, url: urlInput?.value, iconText: iconTextInput?.value });
       if (!res.success) {
         if (errEl) {
           errEl.textContent = res.error || (isEdit ? 'リンクを更新できませんでした。' : 'リンクを追加できませんでした。');
@@ -4197,8 +4234,10 @@ function render() {
       btn.addEventListener('click', () => {
         const name = btn.dataset?.presetName || btn.textContent?.trim();
         const url = btn.dataset?.presetUrl || '';
+        const iconText = btn.dataset?.presetIconText || '';
+        const brandIcon = btn.dataset?.presetBrandIcon || '';
         if (name && url) {
-          const res = addMyLink({ name, url });
+          const res = addMyLink({ name, url, iconText, brandIcon });
           if (res?.success) {
             closeLinkEditorModal();
             render();
