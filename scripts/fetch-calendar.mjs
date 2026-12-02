@@ -89,10 +89,11 @@ export function extractCalendarEventsFromHtml(html, baselineEvents = []) {
       seen.add(key);
       const isHoliday = /祝日|休業|休校|の日$/.test(title);
       const isExam = /試験/.test(title);
+      const isNoClassEvent = /【授業なし】|授業なし|予備日|研修|旅行|セミナー|スポーツ大会|高専祭準備|答案返却|報告会|終業式|卒業式/.test(title);
       merged.push({
         date: dateStr,
         title,
-        hasClasses: !isHoliday && !isExam,
+        hasClasses: !isHoliday && !isExam && !isNoClassEvent,
         type: isExam ? 'exam' : (isHoliday ? 'holiday' : 'event')
       });
     }
