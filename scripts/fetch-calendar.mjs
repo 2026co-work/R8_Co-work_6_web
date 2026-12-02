@@ -101,6 +101,111 @@ export function extractCalendarEventsFromHtml(html, baselineEvents = []) {
   return merged.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 }
 
+export async function fetchPdfBuffer(url, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+      }
+    });
+    if (!response.ok) {
+      throw new Error(`PDF HTTPエラー (${response.status} ${response.statusText}): ${url}`);
+    }
+    return Buffer.from(await response.arrayBuffer());
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * 明石高専 年間行事予定PDF（前期/後期）の「回数」欄を pdf2json で解析し、
+ * 日付ごとの公式授業回数マップ（officialWeeks）を返す。
+ */
+export async function parseCalendarPdfBuffer(buffer, fiscalYear = 2026) {
+  const { default: PDFParser } = await import('pdf2json');
+  const data = await new Promise((resolve, reject) => {
+    const parser = new PDFParser();
+    parser.on('pdfParser_dataError', err => reject(err?.parserError || err));
+    parser.on('pdfParser_dataReady', resolve);
+    parser.parseBuffer(buffer);
+  });
+
+  const norm = s => String(s || '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).trim();
+  const officialWeeks = {};
+  const pages = Array.isArray(data?.Pages) ? data.Pages : [];
+
+  for (const page of pages) {
+    const items = (page.Texts || []).map(t => ({
+      x: Number(t.x),
+      y: Number(t.y),
+      txt: (t.R || []).map(r => {
+        try { return decodeURIComponent(r.T || ''); } catch { return r.T || ''; }
+      }).join('')
+    }));
+
+    const countXs = items
+      .filter(i => norm(i.txt) === '回' && i.y < 6.5)
+      .map(i => i.x)
+      .sort((a, b) => a - b);
+
+    const monthHeaders = items
+      .filter(i => i.y < 6.5 && /(?:1[0-2]|[1-9])月$/.test(norm(i.txt).replace(/\s+/g, '')))
+      .map(i => {
+        const mMatch = norm(i.txt).replace(/\s+/g, '').match(/(\d{1,2})月$/);
+        return mMatch ? { x: i.x, m: Number(mMatch[1]) } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.x - b.x);
+
+    const colCount = Math.min(monthHeaders.length, countXs.length);
+    for (let idx = 0; idx < colCount; idx++) {
+      const mh = monthHeaders[idx];
+      const minX = idx === 0 ? 0 : countXs[idx - 1] + 0.45;
+      const countX = countXs[idx];
+      const maxX = countX + 0.55;
+      const year = mh.m >= 4 ? fiscalYear : fiscalYear + 1;
+      const mStr = String(mh.m).padStart(2, '0');
+      const colItems = items.filter(i => i.y >= 5.0 && i.x >= minX && i.x <= maxX);
+      const dowItems = colItems
+        .filter(i => /^[月火水木金土日]$/.test(norm(i.txt)) && i.x < minX + 3.2)
+        .sort((a, b) => a.y - b.y);
+
+      for (const dowIt of dowItems) {
+        const dayNumItems = colItems
+          .filter(i => Math.abs(i.y - dowIt.y) < 0.35 && i.x < dowIt.x && /^\d{1,2}$/.test(norm(i.txt)))
+          .sort((a, b) => a.x - b.x);
+        const dayNum = Number(dayNumItems.map(i => norm(i.txt)).join(''));
+        if (!dayNum || dayNum > 31) continue;
+
+        const ds = `${year}-${mStr}-${String(dayNum).padStart(2, '0')}`;
+        const rowTexts = colItems
+          .filter(i => Math.abs(i.y - dowIt.y) < 0.55 && i.x > dowIt.x + 0.2 && i.x < countX - 0.35)
+          .map(i => norm(i.txt))
+          .join(' ');
+        const countIt = colItems.find(i =>
+          Math.abs(i.y - dowIt.y) < 0.55
+          && i.x >= countX - 0.35
+          && i.x <= countX + 0.55
+          && /^\d{1,2}$/.test(norm(i.txt))
+        );
+        if (countIt) {
+          const subM = rowTexts.match(/[＜<]([月火水木金])曜日授業[＞>]/);
+          officialWeeks[ds] = {
+            dayLabel: subM ? subM[1] : norm(dowIt.txt),
+            weekNum: Number(norm(countIt.txt)),
+            ...(subM ? { isSubstituted: true } : {})
+          };
+        }
+      }
+    }
+  }
+
+  return officialWeeks;
+}
+
 export async function loadBaselineCalendar() {
   try {
     const raw = await fs.readFile(FALLBACK_PATH, 'utf-8');
@@ -133,17 +238,33 @@ export async function runFetchCalendar() {
     console.log(' -> 検出されたPDFリンク:', pdfLinks);
     const events = extractCalendarEventsFromHtml(html, baseline.events);
 
+    const fiscalYear = baseline.meta.fiscalYear || 2026;
+    const zenkiPdfUrl = pdfLinks.zenkiPdfUrl || baseline.meta.zenkiPdfUrl || '';
+    const koukiPdfUrl = pdfLinks.koukiPdfUrl || baseline.meta.koukiPdfUrl || '';
+    const officialWeeks = { ...(baseline.officialWeeks || {}) };
+    for (const pdfUrl of [zenkiPdfUrl, koukiPdfUrl].filter(Boolean)) {
+      try {
+        const pdfBuf = await fetchPdfBuffer(pdfUrl);
+        const parsedWeeks = await parseCalendarPdfBuffer(pdfBuf, fiscalYear);
+        Object.assign(officialWeeks, parsedWeeks);
+        console.log(` -> PDF回数欄を抽出: ${Object.keys(parsedWeeks).length}件 (${pdfUrl})`);
+      } catch (pdfErr) {
+        console.warn(`[WARN] PDF回数欄の取得をスキップ (${pdfUrl}): ${pdfErr.message}`);
+      }
+    }
+
     result = {
       meta: {
         title: baseline.meta.title,
-        fiscalYear: baseline.meta.fiscalYear || 2026,
+        fiscalYear,
         sourceUrl: CALENDAR_URL,
-        zenkiPdfUrl: pdfLinks.zenkiPdfUrl || baseline.meta.zenkiPdfUrl || '',
-        koukiPdfUrl: pdfLinks.koukiPdfUrl || baseline.meta.koukiPdfUrl || '',
+        zenkiPdfUrl,
+        koukiPdfUrl,
         updatedAt: new Date().toISOString()
       },
       terms: baseline.terms,
       daySubstitutions: baseline.daySubstitutions,
+      officialWeeks,
       events
     };
   } catch (err) {
