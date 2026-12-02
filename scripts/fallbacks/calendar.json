@@ -228,6 +228,18 @@
       "type": "holiday"
     },
     {
+      "date": "2026-10-22",
+      "title": "学年別行事（研修・見学旅行等）",
+      "hasClasses": false,
+      "type": "event"
+    },
+    {
+      "date": "2026-10-23",
+      "title": "進路研究セミナー（4年見学旅行）",
+      "hasClasses": false,
+      "type": "event"
+    },
+    {
       "date": "2026-10-30",
       "title": "高専祭準備",
       "hasClasses": false,
