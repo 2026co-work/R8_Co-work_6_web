@@ -219,6 +219,8 @@ const FALLBACK_CALENDAR = {
     { date: '2026-08-08', endDate: '2026-09-23', title: '夏季休業', hasClasses: false, type: 'vacation' },
     { date: '2026-09-24', title: '後期授業開始（全校集会）', hasClasses: true, type: 'academic' },
     { date: '2026-10-12', title: 'スポーツの日', hasClasses: false, type: 'holiday' },
+    { date: '2026-10-22', title: '学年別行事（研修・見学旅行等）', hasClasses: false, type: 'event' },
+    { date: '2026-10-23', title: '進路研究セミナー（4年見学旅行）', hasClasses: false, type: 'event' },
     { date: '2026-10-30', title: '高専祭準備', hasClasses: false, type: 'event' },
     { date: '2026-10-31', endDate: '2026-11-01', title: '高専祭', hasClasses: false, type: 'event' },
     { date: '2026-11-02', title: '臨時休業', hasClasses: false, type: 'holiday' },
