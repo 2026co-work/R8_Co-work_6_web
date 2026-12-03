@@ -43,6 +43,32 @@ const FEATURE_FLAGS = { exam: false, cafeteria: false, pwaGuide: false };
 const MS365_PORTAL_URL = 'https://kosenjp.sharepoint.com/sites/27akashi/students-portal/Lists/henkou/view1.aspx?viewid=a5680f87%2D5471%2D4706%2D9536%2Dd4998c34ff72';
 const names={home:'ホーム',timetable:'時間割表',exam:'定期試験',calendar:'年間予定',cafeteria:'食堂メニュー',links:'リンク集'};
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name] || icons.info}"/></svg>`;
+const BRAND_ICONS = {
+  classroom: `<svg class="brand-logo-svg" aria-hidden="true" viewBox="0 0 24 24">
+    <rect x="2" y="3.5" width="20" height="17" rx="2.5" fill="#fbbc04"/>
+    <rect x="4" y="5.5" width="16" height="13" rx="1" fill="#0f9d58"/>
+    <circle cx="12" cy="10.1" r="1.7" fill="#ffffff"/>
+    <path d="M8.8 15.6c0-1.6 1.4-2.6 3.2-2.6s3.2 1 3.2 2.6v.6H8.8v-.6Z" fill="#ffffff"/>
+    <circle cx="7.4" cy="11.2" r="1.15" fill="#ffffff" opacity=".88"/>
+    <path d="M5.4 15.6c0-1.1.9-1.8 2-1.8.6 0 1.1.2 1.5.5-.3.4-.5.9-.5 1.3v.6H5.4v-.6Z" fill="#ffffff" opacity=".88"/>
+    <circle cx="16.6" cy="11.2" r="1.15" fill="#ffffff" opacity=".88"/>
+    <path d="M15.6 15.6c0-.4-.2-.9-.5-1.3.4-.3.9-.5 1.5-.5 1.1 0 2 .7 2 1.8v.6h-3v-.6Z" fill="#ffffff" opacity=".88"/>
+    <rect x="14.2" y="17.2" width="4.2" height="1.1" rx=".4" fill="#ffffff" opacity=".92"/>
+  </svg>`,
+  gcal: `<svg class="brand-logo-svg" aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M6 2.5h12v4.5H6z" fill="#4285f4"/>
+    <path d="M18 2.5h2a1.5 1.5 0 0 1 1.5 1.5v3H18z" fill="#1967d2"/>
+    <path d="M2.5 7V4A1.5 1.5 0 0 1 4 2.5h2V7z" fill="#1a73e8"/>
+    <path d="M2.5 7h4.5v10H2.5z" fill="#4285f4"/>
+    <path d="M17 7h4.5v10H17z" fill="#fbbc04"/>
+    <path d="M2.5 17H7v4.5H4A1.5 1.5 0 0 1 2.5 20z" fill="#188038"/>
+    <path d="M7 17h10v4.5H7z" fill="#34a853"/>
+    <path d="M17 17h4.5l-4.5 4.5z" fill="#ea4335"/>
+    <rect x="6.5" y="6.5" width="11" height="11" fill="#ffffff"/>
+    <text x="12" y="15.3" text-anchor="middle" fill="#1a73e8" font-size="9" font-weight="800" font-family="system-ui,-apple-system,sans-serif">31</text>
+  </svg>`,
+};
+const renderBrandIcon = name => BRAND_ICONS[name] || icon(name);
 const setBtnContent = (el, iconName, text) => {
   if (!el) return;
   el.innerHTML = iconName ? `${icon(iconName)}${escapeHTML(text)}` : escapeHTML(text);
@@ -1136,10 +1162,10 @@ const DEFAULT_LINKS = [
   { id: 'default:henkou', name: '授業変更リスト', url: MS365_PORTAL_URL, brand: 'henkou', iconText: '授変', labelChunks: ['授業変更', 'リスト'] },
   { id: 'default:gmail', name: 'Gmail', url: 'https://mail.google.com/', brandIcon: 'mail' },
   { id: 'default:teams', name: 'Teams', url: 'https://teams.microsoft.com/v2/' },
-  { id: 'default:classroom', name: 'Classroom', url: 'https://classroom.google.com/u/0/h' },
+  { id: 'default:classroom', name: 'Google Classroom', url: 'https://classroom.google.com/u/0/h', brand: 'classroom', brandIcon: 'classroom', labelChunks: ['Google', ' ', 'Classroom'] },
   { id: 'default:webclass', name: 'WebClass', url: 'https://webclass.kosen-k.go.jp/webclass/login.php?auth_mode=SAML', brand: 'webclass', iconText: 'WebClass' },
-  { id: 'default:gdrive', name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'gdrive', labelChunks: ['Google', ' ', 'Drive'] },
-  { id: 'default:gcal', name: 'Google カレンダー', url: 'https://calendar.google.com/', labelChunks: ['Google', ' ', 'カレンダー'] },
+  { id: 'default:gdrive', name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'Google Drive', labelChunks: ['Google', ' ', 'Drive'] },
+  { id: 'default:gcal', name: 'Google カレンダー', url: 'https://calendar.google.com/', brand: 'gcal', brandIcon: 'gcal', labelChunks: ['Google', ' ', 'カレンダー'] },
   { id: 'default:physics', name: '物理', fullName: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', brand: 'physics', iconText: '物理', maxGrade: 2 },
   { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', iconText: '図書', labelChunks: ['図書館', 'OPAC'] },
   { id: 'default:jr', name: 'JR神戸線走行位置', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', iconText: 'JR', labelChunks: ['JR神戸線', '走行位置'] },
@@ -1625,6 +1651,10 @@ function renderTextTileIcon(text) {
       return `<span class="dial-text-icon size-balanced" aria-hidden="true">${escapeHTML(camel)}</span>`;
     }
   }
+  const spaceWords = clean.match(/^([A-Za-z0-9]{1,8})\s+([A-Za-z0-9]{1,8})$/);
+  if (spaceWords) {
+    return `<span class="dial-text-icon size-balanced" aria-hidden="true">${escapeHTML(`${spaceWords[1]}\n${spaceWords[2]}`)}</span>`;
+  }
   const sizeCls = effLen <= 3.2 ? 'size-xl' : (effLen <= 5.2 ? 'size-lg' : (effLen <= 7.2 ? 'size-md' : 'size-sm'));
   return `<span class="dial-text-icon ${sizeCls}" aria-hidden="true">${escapeHTML(clean)}</span>`;
 }
@@ -1635,14 +1665,20 @@ function renderDialVisual(item) {
     return renderTextTileIcon(customText);
   }
   if (item.brandIcon) {
-    return icon(item.brandIcon);
+    return renderBrandIcon(item.brandIcon);
   }
   const host = getUrlHostname(item.url);
   if (host === 'mail.google.com') {
-    return icon('mail');
+    return renderBrandIcon('mail');
   }
   if (host === 'drive.google.com') {
-    return renderTextTileIcon('gdrive');
+    return renderTextTileIcon('Google Drive');
+  }
+  if (host === 'classroom.google.com') {
+    return renderBrandIcon('classroom');
+  }
+  if (host === 'calendar.google.com') {
+    return renderBrandIcon('gcal');
   }
   return renderFavicon(item.url, item.name);
 }
@@ -2433,7 +2469,7 @@ function cafeteriaView() { return cafeteria(); }
 
 const PRESET_LINKS = [
   { name: 'Gmail', url: 'https://mail.google.com/', brandIcon: 'mail' },
-  { name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'gdrive' },
+  { name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'Google Drive' },
   { name: 'OneDrive', url: 'https://onedrive.live.com/' },
   { name: 'iCloud', url: 'https://www.icloud.com/' },
   { name: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', iconText: '物理', minGrade: 3 },
@@ -2446,7 +2482,7 @@ function renderLinkEditorModal(resolvedLinks = []) {
     .filter(p => !p.minGrade || gradeNum >= p.minGrade)
     .map(p => {
       const added = existingUrls.has(normalizeLinkUrl(p.url));
-      const pVisual = p.iconText ? renderTextTileIcon(p.iconText) : (p.brandIcon ? icon(p.brandIcon) : renderFavicon(p.url, p.name));
+      const pVisual = p.iconText ? renderTextTileIcon(p.iconText) : (p.brandIcon ? renderBrandIcon(p.brandIcon) : renderFavicon(p.url, p.name));
       return `<button type="button" class="preset-btn${added ? ' is-added' : ''}" data-preset-name="${escapeHTML(p.name)}" data-preset-url="${escapeHTML(p.url)}" data-preset-icon-text="${escapeHTML(p.iconText || '')}" data-preset-brand-icon="${escapeHTML(p.brandIcon || '')}" ${added ? 'disabled aria-disabled="true"' : ''}>${pVisual}<span>${escapeHTML(p.name)}${added ? '（済）' : ''}</span></button>`;
     }).join('');
 
