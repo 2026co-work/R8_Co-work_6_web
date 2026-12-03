@@ -835,7 +835,8 @@ button.cal-month-cell{cursor:pointer}
 [data-brand="physics"] .dial-icon{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
 [data-theme="dark"] [data-brand="physics"] .dial-icon{background:#221938;border-color:#4c3575;color:#c4b5fd}
 
-.dial-label{font-size:11px;font-weight:500;line-height:1.25;color:var(--ink);max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
+.dial-label{font-size:11px;font-weight:500;line-height:1.25;color:var(--ink);max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:keep-all}
+.dial-word{white-space:nowrap}
 
 .dial-tile-add .dial-icon{background:transparent;border:1.5px dashed var(--line);box-shadow:none;color:var(--muted)}
 .dial-tile-add:hover .dial-icon{border-color:var(--wine);color:var(--wine);background:#fdf2f4}

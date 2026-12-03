@@ -1133,16 +1133,16 @@ function renderCafeteriaSummary(currentDate) {
 
 const DEFAULT_LINKS = [
   { id: 'default:syllabus', name: 'シラバス', dynamicSyllabus: true, brand: 'syllabus', iconText: 'シラバス' },
-  { id: 'default:henkou', name: '授業変更リスト', url: MS365_PORTAL_URL, brand: 'henkou', iconText: '授変' },
+  { id: 'default:henkou', name: '授業変更リスト', url: MS365_PORTAL_URL, brand: 'henkou', iconText: '授変', labelChunks: ['授業変更', 'リスト'] },
   { id: 'default:gmail', name: 'Gmail', url: 'https://mail.google.com/', brandIcon: 'mail' },
   { id: 'default:teams', name: 'Teams', url: 'https://teams.microsoft.com/v2/' },
   { id: 'default:classroom', name: 'Classroom', url: 'https://classroom.google.com/u/0/h' },
   { id: 'default:webclass', name: 'WebClass', url: 'https://webclass.kosen-k.go.jp/webclass/login.php?auth_mode=SAML', brand: 'webclass', iconText: 'WebClass' },
-  { id: 'default:gdrive', name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'gdrive' },
-  { id: 'default:gcal', name: 'Google カレンダー', url: 'https://calendar.google.com/' },
+  { id: 'default:gdrive', name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'gdrive', labelChunks: ['Google', ' ', 'Drive'] },
+  { id: 'default:gcal', name: 'Google カレンダー', url: 'https://calendar.google.com/', labelChunks: ['Google', ' ', 'カレンダー'] },
   { id: 'default:physics', name: '物理', fullName: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', brand: 'physics', iconText: '物理', maxGrade: 2 },
-  { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', iconText: '図書' },
-  { id: 'default:jr', name: 'JR神戸線走行位置', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', iconText: 'JR' },
+  { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', iconText: '図書', labelChunks: ['図書館', 'OPAC'] },
+  { id: 'default:jr', name: 'JR神戸線走行位置', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', iconText: 'JR', labelChunks: ['JR神戸線', '走行位置'] },
   { id: 'default:sanyo', name: '山陽電車', fullName: '山陽電車 遅延証明書', url: 'https://www.sanyo-railway.co.jp/railway/delay/index.html' },
 ];
 const DEFAULT_LINK_IDS = new Set(DEFAULT_LINKS.map(d => d.id));
@@ -1288,6 +1288,7 @@ function getResolvedLinks(selection = studentSelection, state = loadLinksState()
       brand: !ov.url ? (def.brand || '') : '',
       brandIcon: !ov.url ? (def.brandIcon || '') : '',
       iconText: typeof ov.iconText === 'string' ? ov.iconText : (!ov.url ? (def.iconText || '') : ''),
+      labelChunks: !ov.name ? def.labelChunks : undefined,
       custom: false,
     };
     canonical.push(item);
@@ -1646,6 +1647,43 @@ function renderDialVisual(item) {
   return renderFavicon(item.url, item.name);
 }
 
+function splitDialLabelChunks(name) {
+  const raw = String(name || '');
+  if (!raw) return [];
+  const parts = raw.split(/(\s+)/).filter(Boolean);
+  const chunks = [];
+  for (const part of parts) {
+    if (/^\s+$/.test(part)) {
+      chunks.push(' ');
+      continue;
+    }
+    const sub = part.match(/[A-Za-z0-9._+-]+|[ァ-ヶー]{2,}|[^A-Za-z0-9._+\-\sァ-ヶー]+|[ァ-ヶー]/g);
+    if (sub && sub.length > 0) chunks.push(...sub);
+    else chunks.push(part);
+  }
+  return chunks;
+}
+
+function renderDialLabel(item) {
+  const chunks = Array.isArray(item?.labelChunks) && item.labelChunks.length > 0
+    ? item.labelChunks
+    : splitDialLabelChunks(item?.name);
+  if (chunks.length === 0) return escapeHTML(item?.name || '');
+  let html = '';
+  let prevWasWord = false;
+  for (const chunk of chunks) {
+    if (/^\s+$/.test(chunk)) {
+      html += ' ';
+      prevWasWord = false;
+    } else {
+      if (prevWasWord) html += '<wbr>';
+      html += `<span class="dial-word">${escapeHTML(chunk)}</span>`;
+      prevWasWord = true;
+    }
+  }
+  return html;
+}
+
 function renderSpeedDialGrid(items, { editable = false, includeAdd = false, iconOnly = false } = {}) {
   const cls = ['speed-dial-grid'];
   if (iconOnly && !editable) cls.push('is-icon-only');
@@ -1660,7 +1698,7 @@ function renderSpeedDialGrid(items, { editable = false, includeAdd = false, icon
       return `<div class="dial-cell">
         <a class="link-tile"${sylAttr}${brandAttr} href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHTML(tip)}" aria-label="${escapeHTML(tip)}（新しいタブで開く）">
           <span class="dial-icon">${renderDialVisual(item)}</span>
-          <span class="${labelCls}">${escapeHTML(item.name)}</span>
+          <span class="${labelCls}">${renderDialLabel(item)}</span>
         </a>
       </div>`;
     }
@@ -1671,7 +1709,7 @@ function renderSpeedDialGrid(items, { editable = false, includeAdd = false, icon
       ${removeBtn}
       <button type="button" class="dial-tile-btn" data-edit-id="${escapeHTML(item.id)}"${sylAttr}${brandAttr} title="タップして編集" aria-label="${escapeHTML(item.name)}を編集">
         <span class="dial-icon">${renderDialVisual(item)}</span>
-        <span class="dial-label">${escapeHTML(item.name)}</span>
+        <span class="dial-label">${renderDialLabel(item)}</span>
       </button>
       <div class="dial-move-row">
         <button type="button" class="dial-move-btn mylink-move-btn" data-move-id="${escapeHTML(item.id)}" data-dir="up" aria-label="${escapeHTML(item.name)}を前へ移動" ${idx === 0 ? 'disabled' : ''}>${icon('chevronLeft')}</button>
