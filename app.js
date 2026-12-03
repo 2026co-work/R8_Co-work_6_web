@@ -1139,6 +1139,7 @@ const DEFAULT_LINKS = [
   { id: 'default:classroom', name: 'Classroom', url: 'https://classroom.google.com/u/0/h' },
   { id: 'default:webclass', name: 'WebClass', url: 'https://webclass.kosen-k.go.jp/webclass/login.php?auth_mode=SAML', brand: 'webclass', iconText: 'WebClass' },
   { id: 'default:gdrive', name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'gdrive' },
+  { id: 'default:gcal', name: 'Google カレンダー', url: 'https://calendar.google.com/' },
   { id: 'default:physics', name: '物理', fullName: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', brand: 'physics', iconText: '物理', maxGrade: 2 },
   { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', iconText: '図書' },
   { id: 'default:jr', name: 'JR神戸線走行位置', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', iconText: 'JR' },
