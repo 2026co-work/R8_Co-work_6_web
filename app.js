@@ -1134,9 +1134,11 @@ function renderCafeteriaSummary(currentDate) {
 const DEFAULT_LINKS = [
   { id: 'default:syllabus', name: 'シラバス', dynamicSyllabus: true, brand: 'syllabus', iconText: 'シラバス' },
   { id: 'default:henkou', name: '授業変更リスト', url: MS365_PORTAL_URL, brand: 'henkou', iconText: '授変' },
+  { id: 'default:gmail', name: 'Gmail', url: 'https://mail.google.com/', brandIcon: 'mail' },
   { id: 'default:teams', name: 'Teams', url: 'https://teams.microsoft.com/v2/' },
   { id: 'default:classroom', name: 'Classroom', url: 'https://classroom.google.com/u/0/h' },
   { id: 'default:webclass', name: 'WebClass', url: 'https://webclass.kosen-k.go.jp/webclass/login.php?auth_mode=SAML', brand: 'webclass', iconText: 'WebClass' },
+  { id: 'default:gdrive', name: 'Google Drive', url: 'https://drive.google.com/', iconText: 'gdrive' },
   { id: 'default:physics', name: '物理', fullName: '物理（1・2年）', url: 'https://sites.google.com/s.akashi.ac.jp/physics', brand: 'physics', iconText: '物理', maxGrade: 2 },
   { id: 'default:opac', name: '図書館OPAC', url: 'https://libopac-c.kosen-k.go.jp/webopac29/cattab.do', brand: 'opac', iconText: '図書' },
   { id: 'default:jr', name: 'JR神戸線走行位置', fullName: 'JR神戸線 列車走行位置（魚住駅）', url: 'https://www.train-guide.westjr.co.jp/kobesanyo.html?st=0444', brand: 'jr', iconText: 'JR' },
@@ -1291,8 +1293,10 @@ function getResolvedLinks(selection = studentSelection, state = loadLinksState()
     byId.set(item.id, item);
   }
 
+  const defaultUrls = new Set(canonical.map(item => normalizeLinkUrl(item.url)));
   for (const c of (state.custom || [])) {
     if (!c || !c.id || byId.has(c.id) || !isValidHttpUrl(c.url)) continue;
+    if (defaultUrls.has(normalizeLinkUrl(c.url))) continue;
     const item = {
       ...c,
       fullName: c.name,
