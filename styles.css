@@ -822,8 +822,6 @@ button.cal-month-cell{cursor:pointer}
 [data-theme="dark"] .link-tile:hover .dial-icon,[data-theme="dark"] .dial-tile-btn:hover .dial-icon{border-color:#f4a8b8;background:#2d1822}
 
 [data-brand] .dial-icon svg{width:22px;height:22px}
-[data-brand] .dial-icon svg.brand-logo-svg,.dial-icon svg.brand-logo-svg{width:25px;height:25px;fill:none;stroke:none}
-.preset-btn svg.brand-logo-svg{width:16px;height:16px;fill:none;stroke:none}
 [data-brand="syllabus"] .dial-icon,[data-syllabus="1"] .dial-icon{background:#fdf2f4;border-color:#ecc9d1;color:var(--wine)}
 [data-theme="dark"] [data-brand="syllabus"] .dial-icon,[data-theme="dark"] [data-syllabus="1"] .dial-icon{background:#2d1822;border-color:#592c3e;color:#f4a8b8}
 [data-brand="henkou"] .dial-icon{background:#eefafa;border-color:#b6e5e6;color:#038387}
