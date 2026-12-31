@@ -38,6 +38,9 @@ jobs:
       - name: Run data acquisition pipeline
         run: npm run build:data
 
+      - name: Build production bundle
+        run: npm run build
+
       - name: Run automated test suite
         env:
           STRICT_E2E: '1'
