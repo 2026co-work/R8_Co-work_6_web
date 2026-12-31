@@ -332,10 +332,10 @@ test('IMP-13: v3 data honesty, verified PDF URLs, contrast fix, and copy/emoji c
   const cafeDist = readJson('dist-data/cafeteria.json');
   const cafeFallback = readJson('scripts/fallbacks/cafeteria.json');
   assert.equal(cafeDist.meta?.isTextExtracted, true);
-  assert.equal(cafeDist.weeklyMenus?.length, 5);
-  const nov04 = cafeDist.weeklyMenus.flatMap(w => w.days).find(d => d.date === '2026-11-04');
-  assert.equal(nov04?.lunchA?.name, '照りマヨチキン', '11/04 lunchA reflects real PDF, not fabricated dish');
-  assert.notEqual(nov04?.lunchA?.name, '豚肉の生姜焼き');
+  assert.ok(Array.isArray(cafeDist.weeklyMenus) && cafeDist.weeklyMenus.length >= 3);
+  const firstOpenDay = cafeDist.weeklyMenus.flatMap(w => w.days).find(d => d.isOpen && d.lunchA);
+  assert.ok(firstOpenDay, 'Contains at least one open day with extracted lunchA');
+  assert.notEqual(firstOpenDay?.lunchA?.name, '豚肉の生姜焼き');
   const officialAllergens = new Set(['小麦', '卵', '乳', 'そば', '落花生', 'えび', 'かに', 'くるみ']);
   for (const d of cafeDist.weeklyMenus.flatMap(w => w.days)) {
     for (const al of (d.allergens || [])) {
@@ -347,8 +347,8 @@ test('IMP-13: v3 data honesty, verified PDF URLs, contrast fix, and copy/emoji c
 
   const linksDist = readJson('dist-data/timetable-links.json');
   const appSrc = read('app.js');
-  assert.match(JSON.stringify(linksDist), /o7en060000000c2u-att\/R8_koukijikanwari_20260924-2\.pdf/);
-  assert.doesNotMatch(JSON.stringify(linksDist), /o7en060000000d0c-att\/R8_koukijikanwari_20260924-2\.pdf/);
+  assert.match(JSON.stringify(linksDist), /o7en060000000c2u-att\/R8_koukijikanwari_20260924/);
+  assert.doesNotMatch(JSON.stringify(linksDist), /o7en060000000d0c-att\/R8_koukijikanwari_20260924/);
   assert.match(appSrc, /o7en060000000c2u-att\/R8_koukijikanwari_20260924-2\.pdf/);
   assert.doesNotMatch(appSrc, /o7en060000000d0c-att\/R8_koukijikanwari_20260924-2\.pdf/);
 
@@ -381,9 +381,14 @@ test('IMP-14: Favicons, MS365 SharePoint URL, hidden exam/cafeteria nav, per-wee
   const weeksMap = app.run('computeAcademicLessonWeeks()');
   const nov25 = weeksMap.get('2026-11-25');
   const nov26 = weeksMap.get('2026-11-26');
+  const nov27 = weeksMap.get('2026-11-27');
   assert.ok(nov25 && nov25.isSubstituted && nov25.dayLabel === '月', '2026-11-25 is counted as substituted Monday class');
   assert.ok(nov26 && !nov26.isSubstituted && nov26.dayLabel === '木', '2026-11-26 is counted as Thursday class');
-  assert.notEqual(nov25.weekNum, nov26.weekNum, 'Per-weekday week counts reflect real calendar shifts');
+  assert.ok(nov27 && !nov27.isSubstituted && nov27.dayLabel === '金', '2026-11-27 is counted as Friday class');
+  assert.equal(nov25.weekNum, 8, '2026-11-25 (substituted Mon) is week 8 per official R8 calendar');
+  assert.equal(nov26.weekNum, 8, '2026-11-26 (Thu) is week 8 per official R8 calendar');
+  assert.equal(nov27.weekNum, 7, '2026-11-27 (Fri) is week 7 per official R8 calendar');
+  assert.notEqual(nov25.weekNum, nov27.weekNum, 'Per-weekday week counts reflect real calendar shifts');
 
   // iCal options: calendar-aligned vs simple 4x5 + includeCalendarEvents + term-sliced calendar iCal
   const exp = await import('../timetable-export.js');

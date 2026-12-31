@@ -1,40 +1,28 @@
 {
   "meta": {
-    "title": "学生食堂メニュー（１１/４～１１/３０）",
-    "articleDate": "2026-10-26",
-    "articleUrl": "https://www.akashi.ac.jp/news/2026/20261026gak001.html",
-    "sourcePdfUrl": "https://www.akashi.ac.jp/news/us72p4000000005j-att/2026.11.pdf",
-    "dormitoryArticleUrl": "https://www.akashi.ac.jp/news/2026/20261117ryo001.html",
-    "dormitoryPdfUrl": "https://www.akashi.ac.jp/news/hm3ou400000000m9-att/menyu.pdf",
+    "title": "学生食堂メニュー（１/５～１/２９）",
+    "articleDate": "2026-12-23",
+    "articleUrl": "https://www.akashi.ac.jp/news/2026/20261223gak001.html",
+    "sourcePdfUrl": "https://www.akashi.ac.jp/news/bdg6db00000000bk-att/2027.01.pdf",
+    "dormitoryArticleUrl": "https://www.akashi.ac.jp/news/2026/20261217ryo001.html",
+    "dormitoryPdfUrl": "https://www.akashi.ac.jp/news/d1jmik000000005o-att/menyu.pdf",
     "isTextExtracted": true,
-    "month": 11,
+    "month": 1,
     "fiscalYear": 2026,
-    "updatedAt": "2026-11-26T00:16:30.997Z"
+    "updatedAt": "2026-12-31T08:11:28.746Z"
   },
   "weeklyMenus": [
     {
-      "weekRange": "11/02 - 11/06",
+      "weekRange": "12/01 - 12/04",
       "days": [
         {
-          "date": "2026-11-02",
-          "dayOfWeek": "月",
-          "isOpen": false,
-          "closedReason": "臨時休業"
-        },
-        {
-          "date": "2026-11-03",
+          "date": "2026-12-01",
           "dayOfWeek": "火",
-          "isOpen": false,
-          "closedReason": "文化の日"
-        },
-        {
-          "date": "2026-11-04",
-          "dayOfWeek": "水",
           "isOpen": true,
           "lunchA": {
-            "name": "照りマヨチキン",
+            "name": "目玉焼きフライと デミグラスコロッケ",
             "price": 430,
-            "kcal": 438,
+            "kcal": 715,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦",
@@ -42,22 +30,107 @@
             ]
           },
           "lunchB": {
-            "name": "豚の生姜焼き丼",
+            "name": "【スペイン】パエリア",
             "price": 380,
+            "kcal": 527,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "乳"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 344,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "dayOfWeek": "水",
+          "isOpen": true,
+          "lunchA": {
+            "name": "ぶりと冬野菜のカレーポトフ",
+            "price": 430,
             "kcal": 557,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "豚プルコギ丼",
+            "price": 380,
+            "kcal": 547,
             "details": "味噌汁付",
             "allergens": [
               "小麦"
             ]
           },
           "noodle": {
-            "name": "醤油ラーメン",
+            "name": "とんこつラーメン",
             "price": 250,
-            "kcal": 390,
+            "kcal": 358,
             "allergens": [
               "小麦",
-              "卵",
-              "乳"
+              "卵"
             ]
           },
           "bowl": {
@@ -102,7 +175,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -112,23 +186,22 @@
           ]
         },
         {
-          "date": "2026-11-05",
+          "date": "2026-12-03",
           "dayOfWeek": "木",
           "isOpen": true,
           "lunchA": {
-            "name": "インド風 タンドリーチキン",
+            "name": "豚肉豆腐",
             "price": 430,
-            "kcal": 297,
+            "kcal": 719,
             "details": "ご飯・味噌汁付",
             "allergens": [
-              "卵",
-              "乳"
+              "小麦"
             ]
           },
           "lunchB": {
-            "name": "海鮮炒飯",
+            "name": "チキンガーリックライス",
             "price": 380,
-            "kcal": 576,
+            "kcal": 643,
             "details": "味噌汁付",
             "allergens": [
               "小麦",
@@ -136,13 +209,12 @@
             ]
           },
           "noodle": {
-            "name": "醤油ラーメン",
+            "name": "とんこつラーメン",
             "price": 250,
-            "kcal": 390,
+            "kcal": 358,
             "allergens": [
               "小麦",
-              "卵",
-              "乳"
+              "卵"
             ]
           },
           "bowl": {
@@ -187,7 +259,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -197,38 +270,35 @@
           ]
         },
         {
-          "date": "2026-11-06",
+          "date": "2026-12-04",
           "dayOfWeek": "金",
           "isOpen": true,
           "lunchA": {
-            "name": "豚ニラ玉",
+            "name": "油淋鶏",
             "price": 430,
-            "kcal": 220,
+            "kcal": 754,
             "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "豚肉の細切り飯",
+            "price": 380,
+            "kcal": 592,
+            "details": "味噌汁付",
             "allergens": [
               "小麦",
               "卵"
             ]
           },
-          "lunchB": {
-            "name": "オムライス クリームソース",
-            "price": 380,
-            "kcal": 631,
-            "details": "味噌汁付",
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
           "noodle": {
-            "name": "醤油ラーメン",
+            "name": "とんこつラーメン",
             "price": 250,
-            "kcal": 390,
+            "kcal": 358,
             "allergens": [
               "小麦",
-              "卵",
-              "乳"
+              "卵"
             ]
           },
           "bowl": {
@@ -273,7 +343,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -285,31 +356,34 @@
       ]
     },
     {
-      "weekRange": "11/09 - 11/13",
+      "weekRange": "12/07 - 12/11",
       "days": [
         {
-          "date": "2026-11-09",
+          "date": "2026-12-07",
           "dayOfWeek": "月",
           "isOpen": true,
           "lunchA": {
-            "name": "アジフライ",
+            "name": "とんてき（四日市）",
             "price": 430,
-            "kcal": 237,
+            "kcal": 691,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦"
             ]
           },
           "lunchB": {
-            "name": "豚肉の味噌炒め丼",
+            "name": "イカ天丼",
             "price": 380,
-            "kcal": 588,
-            "details": "味噌汁付"
+            "kcal": 604,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
           },
           "noodle": {
-            "name": "とんこつラーメン",
+            "name": "味噌ラーメン",
             "price": 250,
-            "kcal": 411,
+            "kcal": 376,
             "allergens": [
               "小麦",
               "卵"
@@ -368,22 +442,22 @@
           ]
         },
         {
-          "date": "2026-11-10",
+          "date": "2026-12-08",
           "dayOfWeek": "火",
           "isOpen": true,
           "lunchA": {
-            "name": "豚ロース肉の照り生姜焼き",
+            "name": "鶏肉と野菜のうま煮",
             "price": 430,
-            "kcal": 264,
+            "kcal": 727,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦"
             ]
           },
           "lunchB": {
-            "name": "チキンガーリックライス",
+            "name": "チャーハン WITH肉そぼろ",
             "price": 380,
-            "kcal": 611,
+            "kcal": 621,
             "details": "味噌汁付",
             "allergens": [
               "小麦",
@@ -391,9 +465,9 @@
             ]
           },
           "noodle": {
-            "name": "とんこつラーメン",
+            "name": "味噌ラーメン",
             "price": 250,
-            "kcal": 411,
+            "kcal": 376,
             "allergens": [
               "小麦",
               "卵"
@@ -452,13 +526,13 @@
           ]
         },
         {
-          "date": "2026-11-11",
+          "date": "2026-12-09",
           "dayOfWeek": "水",
           "isOpen": true,
           "lunchA": {
-            "name": "白身魚のフリット 香味トマトソース",
+            "name": "とんかつ",
             "price": 430,
-            "kcal": 295,
+            "kcal": 617,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦",
@@ -467,15 +541,18 @@
             ]
           },
           "lunchB": {
-            "name": "豚塩カルビ丼",
+            "name": "スタミナ丼",
             "price": 380,
-            "kcal": 600,
-            "details": "味噌汁付"
+            "kcal": 606,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
           },
           "noodle": {
-            "name": "とんこつラーメン",
+            "name": "味噌ラーメン",
             "price": 250,
-            "kcal": 411,
+            "kcal": 376,
             "allergens": [
               "小麦",
               "卵"
@@ -523,7 +600,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -533,13 +611,13 @@
           ]
         },
         {
-          "date": "2026-11-12",
+          "date": "2026-12-10",
           "dayOfWeek": "木",
           "isOpen": true,
           "lunchA": {
-            "name": "豚と卵の塩麹炒め",
+            "name": "白身魚の マヨネーズチーズ焼き",
             "price": 430,
-            "kcal": 309,
+            "kcal": 646,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦",
@@ -550,16 +628,16 @@
           "lunchB": {
             "name": "麻婆豆腐飯",
             "price": 380,
-            "kcal": 582,
+            "kcal": 616,
             "details": "味噌汁付",
             "allergens": [
               "小麦"
             ]
           },
           "noodle": {
-            "name": "とんこつラーメン",
+            "name": "味噌ラーメン",
             "price": 250,
-            "kcal": 411,
+            "kcal": 376,
             "allergens": [
               "小麦",
               "卵"
@@ -607,7 +685,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -617,33 +696,32 @@
           ]
         },
         {
-          "date": "2026-11-13",
+          "date": "2026-12-11",
           "dayOfWeek": "金",
           "isOpen": true,
           "lunchA": {
-            "name": "鶏肉のパン粉焼き カレー風味",
+            "name": "豚キムチ炒め",
             "price": 430,
-            "kcal": 324,
+            "kcal": 544,
             "details": "ご飯・味噌汁付",
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "lunchB": {
-            "name": "豚焼肉丼",
-            "price": 380,
-            "kcal": 563,
-            "details": "味噌汁付",
             "allergens": [
               "小麦"
             ]
           },
+          "lunchB": {
+            "name": "【沼津】 わさびマヨチキン丼",
+            "price": 380,
+            "kcal": 722,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
           "noodle": {
-            "name": "とんこつラーメン",
+            "name": "味噌ラーメン",
             "price": 250,
-            "kcal": 411,
+            "kcal": 376,
             "allergens": [
               "小麦",
               "卵"
@@ -691,7 +769,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -703,16 +782,16 @@
       ]
     },
     {
-      "weekRange": "11/16 - 11/20",
+      "weekRange": "12/14 - 12/18",
       "days": [
         {
-          "date": "2026-11-16",
+          "date": "2026-12-14",
           "dayOfWeek": "月",
           "isOpen": true,
           "lunchA": {
             "name": "ヒレカツ",
             "price": 430,
-            "kcal": 251,
+            "kcal": 610,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦",
@@ -721,444 +800,19 @@
             ]
           },
           "lunchB": {
-            "name": "ガパオライス",
+            "name": "肉味噌温玉丼",
             "price": 380,
-            "kcal": 560,
-            "details": "味噌汁付",
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "noodle": {
-            "name": "味噌ラーメン",
-            "price": 250,
-            "kcal": 429,
-            "allergens": [
-              "小麦",
-              "卵"
-            ]
-          },
-          "bowl": {
-            "name": "かつ丼",
-            "price": 350,
-            "kcal": 735,
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "regularMenu": [
-            {
-              "name": "カレーライス（中辛）",
-              "price": 300,
-              "kcal": 561,
-              "allergens": [
-                "小麦"
-              ]
-            },
-            {
-              "name": "ポークカツカレー",
-              "price": 380,
-              "kcal": 771,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳"
-              ]
-            },
-            {
-              "name": "かけうどん・そば",
-              "price": 200,
-              "kcal": 344,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳",
-                "そば"
-              ]
-            },
-            {
-              "name": "ライス中(210g)",
-              "price": 120,
-              "kcal": 328
-            }
-          ],
-          "allergens": [
-            "小麦",
-            "卵",
-            "乳"
-          ]
-        },
-        {
-          "date": "2026-11-17",
-          "dayOfWeek": "火",
-          "isOpen": true,
-          "lunchA": {
-            "name": "鱈のフリット 明太子ソース",
-            "price": 430,
-            "kcal": 407,
-            "details": "ご飯・味噌汁付",
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "lunchB": {
-            "name": "豚肉の細切り飯",
-            "price": 380,
-            "kcal": 560,
+            "kcal": 697,
             "details": "味噌汁付",
             "allergens": [
               "小麦",
               "卵"
-            ]
-          },
-          "noodle": {
-            "name": "味噌ラーメン",
-            "price": 250,
-            "kcal": 429,
-            "allergens": [
-              "小麦",
-              "卵"
-            ]
-          },
-          "bowl": {
-            "name": "かつ丼",
-            "price": 350,
-            "kcal": 735,
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "regularMenu": [
-            {
-              "name": "カレーライス（中辛）",
-              "price": 300,
-              "kcal": 561,
-              "allergens": [
-                "小麦"
-              ]
-            },
-            {
-              "name": "ポークカツカレー",
-              "price": 380,
-              "kcal": 771,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳"
-              ]
-            },
-            {
-              "name": "かけうどん・そば",
-              "price": 200,
-              "kcal": 344,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳",
-                "そば"
-              ]
-            },
-            {
-              "name": "ライス中(210g)",
-              "price": 120,
-              "kcal": 328
-            }
-          ],
-          "allergens": [
-            "小麦",
-            "卵",
-            "乳"
-          ]
-        },
-        {
-          "date": "2026-11-18",
-          "dayOfWeek": "水",
-          "isOpen": true,
-          "lunchA": {
-            "name": "豚ロース味噌焼き",
-            "price": 430,
-            "kcal": 276,
-            "details": "ご飯・味噌汁付"
-          },
-          "lunchB": {
-            "name": "肉味噌温玉丼（大豆ミート）",
-            "price": 380,
-            "kcal": 653,
-            "details": "味噌汁付",
-            "allergens": [
-              "小麦",
-              "卵"
-            ]
-          },
-          "noodle": {
-            "name": "味噌ラーメン",
-            "price": 250,
-            "kcal": 429,
-            "allergens": [
-              "小麦",
-              "卵"
-            ]
-          },
-          "bowl": {
-            "name": "かつ丼",
-            "price": 350,
-            "kcal": 735,
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "regularMenu": [
-            {
-              "name": "カレーライス（中辛）",
-              "price": 300,
-              "kcal": 561,
-              "allergens": [
-                "小麦"
-              ]
-            },
-            {
-              "name": "ポークカツカレー",
-              "price": 380,
-              "kcal": 771,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳"
-              ]
-            },
-            {
-              "name": "かけうどん・そば",
-              "price": 200,
-              "kcal": 344,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳",
-                "そば"
-              ]
-            },
-            {
-              "name": "ライス中(210g)",
-              "price": 120
-            }
-          ],
-          "allergens": [
-            "小麦",
-            "卵",
-            "乳"
-          ]
-        },
-        {
-          "date": "2026-11-19",
-          "dayOfWeek": "木",
-          "isOpen": true,
-          "lunchA": {
-            "name": "【岐阜】鶏ちゃん",
-            "price": 430,
-            "kcal": 167,
-            "details": "ご飯・味噌汁付",
-            "allergens": [
-              "小麦"
-            ]
-          },
-          "lunchB": {
-            "name": "豚プルコギ丼",
-            "price": 380,
-            "kcal": 515,
-            "details": "味噌汁付",
-            "allergens": [
-              "小麦"
-            ]
-          },
-          "noodle": {
-            "name": "味噌ラーメン",
-            "price": 250,
-            "kcal": 429,
-            "allergens": [
-              "小麦",
-              "卵"
-            ]
-          },
-          "bowl": {
-            "name": "かつ丼",
-            "price": 350,
-            "kcal": 735,
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "regularMenu": [
-            {
-              "name": "カレーライス（中辛）",
-              "price": 300,
-              "kcal": 561,
-              "allergens": [
-                "小麦"
-              ]
-            },
-            {
-              "name": "ポークカツカレー",
-              "price": 380,
-              "kcal": 771,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳"
-              ]
-            },
-            {
-              "name": "かけうどん・そば",
-              "price": 200,
-              "kcal": 344,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳",
-                "そば"
-              ]
-            },
-            {
-              "name": "ライス中(210g)",
-              "price": 120
-            }
-          ],
-          "allergens": [
-            "小麦",
-            "卵",
-            "乳"
-          ]
-        },
-        {
-          "date": "2026-11-20",
-          "dayOfWeek": "金",
-          "isOpen": true,
-          "lunchA": {
-            "name": "回鍋肉",
-            "price": 430,
-            "kcal": 193,
-            "details": "ご飯・味噌汁付",
-            "allergens": [
-              "小麦"
-            ]
-          },
-          "lunchB": {
-            "name": "イカ天丼",
-            "price": 380,
-            "kcal": 575,
-            "details": "味噌汁付",
-            "allergens": [
-              "小麦"
-            ]
-          },
-          "noodle": {
-            "name": "味噌ラーメン",
-            "price": 250,
-            "kcal": 429,
-            "allergens": [
-              "小麦",
-              "卵"
-            ]
-          },
-          "bowl": {
-            "name": "かつ丼",
-            "price": 350,
-            "kcal": 735,
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "regularMenu": [
-            {
-              "name": "カレーライス（中辛）",
-              "price": 300,
-              "kcal": 561,
-              "allergens": [
-                "小麦"
-              ]
-            },
-            {
-              "name": "ポークカツカレー",
-              "price": 380,
-              "kcal": 771,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳"
-              ]
-            },
-            {
-              "name": "かけうどん・そば",
-              "price": 200,
-              "kcal": 344,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳",
-                "そば"
-              ]
-            },
-            {
-              "name": "ライス中(210g)",
-              "price": 120
-            }
-          ],
-          "allergens": [
-            "小麦",
-            "卵",
-            "乳"
-          ]
-        }
-      ]
-    },
-    {
-      "weekRange": "11/23 - 11/27",
-      "days": [
-        {
-          "date": "2026-11-23",
-          "dayOfWeek": "月",
-          "isOpen": false,
-          "closedReason": "勤労感謝の日"
-        },
-        {
-          "date": "2026-11-24",
-          "dayOfWeek": "火",
-          "isOpen": true,
-          "lunchA": {
-            "name": "さばカレーカツ",
-            "price": 430,
-            "kcal": 246,
-            "details": "ご飯・味噌汁付",
-            "allergens": [
-              "小麦"
-            ]
-          },
-          "lunchB": {
-            "name": "中華丼",
-            "price": 380,
-            "kcal": 539,
-            "details": "味噌汁付",
-            "allergens": [
-              "小麦"
             ]
           },
           "noodle": {
             "name": "醤油ラーメン",
             "price": 250,
-            "kcal": 390,
+            "kcal": 337,
             "allergens": [
               "小麦",
               "卵",
@@ -1218,22 +872,192 @@
           ]
         },
         {
-          "date": "2026-11-25",
-          "dayOfWeek": "水",
+          "date": "2026-12-15",
+          "dayOfWeek": "火",
           "isOpen": true,
           "lunchA": {
-            "name": "鶏肉の塩麹焼き 白みそソース",
+            "name": "ポークソテー BBQソース",
             "price": 430,
-            "kcal": 296,
+            "kcal": 638,
             "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "鶏肉クッパ",
+            "price": 380,
+            "kcal": 525,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "noodle": {
+            "name": "醤油ラーメン",
+            "price": 250,
+            "kcal": 337,
             "allergens": [
               "小麦",
               "卵",
               "乳"
             ]
           },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 344,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "dayOfWeek": "水",
+          "isOpen": true,
+          "lunchA": {
+            "name": "アジの竜田揚げ 香味ソース",
+            "price": 430,
+            "kcal": 555,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
           "lunchB": {
-            "name": "ペッパーライス",
+            "name": "ガパオライス",
+            "price": 380,
+            "kcal": 595,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "noodle": {
+            "name": "醤油ラーメン",
+            "price": 250,
+            "kcal": 337,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 344,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "dayOfWeek": "木",
+          "isOpen": true,
+          "lunchA": {
+            "name": "豚ニラ玉",
+            "price": 430,
+            "kcal": 731,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "lunchB": {
+            "name": "鶏肉きんぴら丼",
             "price": 380,
             "kcal": 631,
             "details": "味噌汁付",
@@ -1244,7 +1068,7 @@
           "noodle": {
             "name": "醤油ラーメン",
             "price": 250,
-            "kcal": 390,
+            "kcal": 337,
             "allergens": [
               "小麦",
               "卵",
@@ -1293,7 +1117,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -1303,32 +1128,31 @@
           ]
         },
         {
-          "date": "2026-11-26",
-          "dayOfWeek": "木",
+          "date": "2026-12-18",
+          "dayOfWeek": "金",
           "isOpen": true,
           "lunchA": {
-            "name": "和風おろし豚焼肉",
+            "name": "揚げ鶏のネギ南蛮だれ",
             "price": 430,
-            "kcal": 202,
+            "kcal": 574,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦"
             ]
           },
           "lunchB": {
-            "name": "鶏肉クッパ",
+            "name": "豚丼",
             "price": 380,
-            "kcal": 475,
+            "kcal": 634,
             "details": "味噌汁付",
             "allergens": [
-              "小麦",
-              "卵"
+              "小麦"
             ]
           },
           "noodle": {
             "name": "醤油ラーメン",
             "price": 250,
-            "kcal": 390,
+            "kcal": 337,
             "allergens": [
               "小麦",
               "卵",
@@ -1377,92 +1201,8 @@
             },
             {
               "name": "ライス中(210g)",
-              "price": 120
-            }
-          ],
-          "allergens": [
-            "小麦",
-            "卵",
-            "乳"
-          ]
-        },
-        {
-          "date": "2026-11-27",
-          "dayOfWeek": "金",
-          "isOpen": true,
-          "lunchA": {
-            "name": "豚の味噌バター炒め ちゃんちゃん焼き風",
-            "price": 430,
-            "kcal": 256,
-            "details": "ご飯・味噌汁付",
-            "allergens": [
-              "乳"
-            ]
-          },
-          "lunchB": {
-            "name": "タコライス（豚挽肉と大豆ミート）",
-            "price": 380,
-            "kcal": 534,
-            "details": "味噌汁付",
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "noodle": {
-            "name": "醤油ラーメン",
-            "price": 250,
-            "kcal": 390,
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "bowl": {
-            "name": "かつ丼",
-            "price": 350,
-            "kcal": 735,
-            "allergens": [
-              "小麦",
-              "卵",
-              "乳"
-            ]
-          },
-          "regularMenu": [
-            {
-              "name": "カレーライス（中辛）",
-              "price": 300,
-              "kcal": 561,
-              "allergens": [
-                "小麦"
-              ]
-            },
-            {
-              "name": "ポークカツカレー",
-              "price": 380,
-              "kcal": 771,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳"
-              ]
-            },
-            {
-              "name": "かけうどん・そば",
-              "price": 200,
-              "kcal": 344,
-              "allergens": [
-                "小麦",
-                "卵",
-                "乳",
-                "そば"
-              ]
-            },
-            {
-              "name": "ライス中(210g)",
-              "price": 120
+              "price": 120,
+              "kcal": 328
             }
           ],
           "allergens": [
@@ -1474,36 +1214,38 @@
       ]
     },
     {
-      "weekRange": "11/30 - 11/30",
+      "weekRange": "12/21 - 12/25",
       "days": [
         {
-          "date": "2026-11-30",
+          "date": "2026-12-21",
           "dayOfWeek": "月",
           "isOpen": true,
           "lunchA": {
-            "name": "たっぷりチーズソースのハンバーグ",
+            "name": "チキンカツ",
             "price": 430,
-            "kcal": 310,
+            "kcal": 646,
             "details": "ご飯・味噌汁付",
             "allergens": [
               "小麦",
+              "卵",
               "乳"
             ]
           },
           "lunchB": {
-            "name": "3色丼",
+            "name": "タコライス（豚挽肉と大豆ミート）",
             "price": 380,
-            "kcal": 727,
+            "kcal": 566,
             "details": "味噌汁付",
             "allergens": [
               "小麦",
-              "卵"
+              "卵",
+              "乳"
             ]
           },
           "noodle": {
             "name": "とんこつラーメン",
             "price": 250,
-            "kcal": 411,
+            "kcal": 358,
             "allergens": [
               "小麦",
               "卵"
@@ -1553,6 +1295,1862 @@
               "name": "ライス中(210g)",
               "price": 120,
               "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "dayOfWeek": "火",
+          "isOpen": true,
+          "lunchA": {
+            "name": "たらザンギ",
+            "price": 430,
+            "kcal": 476,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "lunchB": {
+            "name": "豚の生姜焼き丼",
+            "price": 380,
+            "kcal": 589,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 344,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "dayOfWeek": "水",
+          "isOpen": true,
+          "lunchA": {
+            "name": "豚の南蛮焼き",
+            "price": 430,
+            "kcal": 637,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "【群馬】鶏めし",
+            "price": 380,
+            "kcal": 610,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 344,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "dayOfWeek": "木",
+          "isOpen": true,
+          "lunchA": {
+            "name": "鶏むね肉の葱おろしだれ",
+            "price": 430,
+            "kcal": 603,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "オムライス デミグラスソース",
+            "price": 380,
+            "kcal": 616,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 344,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "dayOfWeek": "金",
+          "isOpen": true,
+          "lunchA": {
+            "name": "煮込みハンバーグ",
+            "price": 430,
+            "kcal": 600,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "豚焼肉丼",
+            "price": 380,
+            "kcal": 599,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 344,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        }
+      ]
+    },
+    {
+      "weekRange": "01/04 - 01/08",
+      "days": [
+        {
+          "date": "2027-01-04",
+          "dayOfWeek": "月",
+          "isOpen": false,
+          "closedReason": "休業日"
+        },
+        {
+          "date": "2027-01-05",
+          "dayOfWeek": "火",
+          "isOpen": true,
+          "lunchA": {
+            "name": "メンチカツ 洋食屋風",
+            "price": 430,
+            "kcal": 840,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "ロコモコハンバーグ 目玉焼き添え",
+            "price": 380,
+            "kcal": 618,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-06",
+          "dayOfWeek": "水",
+          "isOpen": true,
+          "lunchA": {
+            "name": "かれいの唐揚げ 四川風スープ煮",
+            "price": 430,
+            "kcal": 528,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "豚塩カルビ丼",
+            "price": 380,
+            "kcal": 647,
+            "details": "味噌汁付"
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-07",
+          "dayOfWeek": "木",
+          "isOpen": true,
+          "lunchA": {
+            "name": "豚ニラ玉",
+            "price": 430,
+            "kcal": 692,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "lunchB": {
+            "name": "イカ天丼",
+            "price": 380,
+            "kcal": 706,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-08",
+          "dayOfWeek": "金",
+          "isOpen": true,
+          "lunchA": {
+            "name": "ゆで豚と竹輪天の南蛮だれ",
+            "price": 430,
+            "kcal": 604,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "1／2日分の 野菜が摂れるビビンバ",
+            "price": 380,
+            "kcal": 655,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        }
+      ]
+    },
+    {
+      "weekRange": "01/11 - 01/15",
+      "days": [
+        {
+          "date": "2027-01-11",
+          "dayOfWeek": "月",
+          "isOpen": false,
+          "closedReason": "成人の日"
+        },
+        {
+          "date": "2027-01-12",
+          "dayOfWeek": "火",
+          "isOpen": true,
+          "lunchA": {
+            "name": "アジフライ",
+            "price": 430,
+            "kcal": 590,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "オムライスデミグラスソース",
+            "price": 380,
+            "kcal": 616,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "noodle": {
+            "name": "醤油ラーメン",
+            "price": 250,
+            "kcal": 337,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-13",
+          "dayOfWeek": "水",
+          "isOpen": true,
+          "lunchA": {
+            "name": "鶏肉の葱だく甘酢だれ",
+            "price": 430,
+            "kcal": 653,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "豚肉の味噌炒め丼",
+            "price": 380,
+            "kcal": 621,
+            "details": "味噌汁付"
+          },
+          "noodle": {
+            "name": "醤油ラーメン",
+            "price": 250,
+            "kcal": 337,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-14",
+          "dayOfWeek": "木",
+          "isOpen": true,
+          "lunchA": {
+            "name": "豚の粗挽きペッパー焼き",
+            "price": 430,
+            "kcal": 602,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "ベーコンとコーンの バター醤油チャーハン",
+            "price": 380,
+            "kcal": 657,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "noodle": {
+            "name": "醤油ラーメン",
+            "price": 250,
+            "kcal": 337,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-15",
+          "dayOfWeek": "金",
+          "isOpen": true,
+          "lunchA": {
+            "name": "回鍋肉",
+            "price": 430,
+            "kcal": 579,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "鶏天合格丼",
+            "price": 380,
+            "kcal": 747,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "醤油ラーメン",
+            "price": 250,
+            "kcal": 337,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        }
+      ]
+    },
+    {
+      "weekRange": "01/18 - 01/22",
+      "days": [
+        {
+          "date": "2027-01-18",
+          "dayOfWeek": "月",
+          "isOpen": true,
+          "lunchA": {
+            "name": "ヒレカツ",
+            "price": 430,
+            "kcal": 598,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "肉味噌温玉丼",
+            "price": 380,
+            "kcal": 697,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-19",
+          "dayOfWeek": "火",
+          "isOpen": true,
+          "lunchA": {
+            "name": "インド風 タンドリーチキン",
+            "price": 430,
+            "kcal": 658,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "卵",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "豚の生姜焼き丼",
+            "price": 380,
+            "kcal": 589,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-20",
+          "dayOfWeek": "水",
+          "isOpen": true,
+          "lunchA": {
+            "name": "かれいのポテト焼き 粒マスタードソース",
+            "price": 430,
+            "kcal": 477,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "鶏肉きんぴら丼",
+            "price": 380,
+            "kcal": 623,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-21",
+          "dayOfWeek": "木",
+          "isOpen": true,
+          "lunchA": {
+            "name": "黒毛和牛コロッケと牛肉コロッケ",
+            "price": 430,
+            "kcal": 731,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "うま辛豚クッパ",
+            "price": 380,
+            "kcal": 589,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-22",
+          "dayOfWeek": "金",
+          "isOpen": true,
+          "lunchA": {
+            "name": "豆腐ハンバーグ 和風きのこあん",
+            "price": 430,
+            "kcal": 641,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "ペッパーライス",
+            "price": 380,
+            "kcal": 663,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "とんこつラーメン",
+            "price": 250,
+            "kcal": 358,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        }
+      ]
+    },
+    {
+      "weekRange": "01/25 - 01/29",
+      "days": [
+        {
+          "date": "2027-01-25",
+          "dayOfWeek": "月",
+          "isOpen": true,
+          "lunchA": {
+            "name": "鯖フライ カレーソース",
+            "price": 430,
+            "kcal": 649,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "豚プルコギ丼",
+            "price": 380,
+            "kcal": 547,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "dayOfWeek": "火",
+          "isOpen": true,
+          "lunchA": {
+            "name": "白身魚のムニエル 温野菜添え",
+            "price": 430,
+            "kcal": 525,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "親子丼",
+            "price": 380,
+            "kcal": 699,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120,
+              "kcal": 328
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-27",
+          "dayOfWeek": "水",
+          "isOpen": true,
+          "lunchA": {
+            "name": "豚肉の塩麹生姜焼き",
+            "price": 430,
+            "kcal": 566,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "lunchB": {
+            "name": "ウインナーのカレーピラフ",
+            "price": 380,
+            "kcal": 651,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "乳"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-28",
+          "dayOfWeek": "木",
+          "isOpen": true,
+          "lunchA": {
+            "name": "照焼きハンバーグ",
+            "price": 430,
+            "kcal": 536,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "【代謝up】鶏と根菜の 生姜そぼろ丼",
+            "price": 380,
+            "kcal": 557,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
+            }
+          ],
+          "allergens": [
+            "小麦",
+            "卵",
+            "乳"
+          ]
+        },
+        {
+          "date": "2027-01-29",
+          "dayOfWeek": "金",
+          "isOpen": true,
+          "lunchA": {
+            "name": "鶏肉のチーズピカタ",
+            "price": 430,
+            "kcal": 646,
+            "details": "ご飯・味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "lunchB": {
+            "name": "豚肉の細切り飯",
+            "price": 380,
+            "kcal": 592,
+            "details": "味噌汁付",
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "noodle": {
+            "name": "味噌ラーメン",
+            "price": 250,
+            "kcal": 376,
+            "allergens": [
+              "小麦",
+              "卵"
+            ]
+          },
+          "bowl": {
+            "name": "かつ丼",
+            "price": 350,
+            "kcal": 735,
+            "allergens": [
+              "小麦",
+              "卵",
+              "乳"
+            ]
+          },
+          "regularMenu": [
+            {
+              "name": "カレーライス（中辛）",
+              "price": 300,
+              "kcal": 561,
+              "allergens": [
+                "小麦"
+              ]
+            },
+            {
+              "name": "ポークカツカレー",
+              "price": 380,
+              "kcal": 771,
+              "allergens": [
+                "小麦",
+                "卵",
+                "乳"
+              ]
+            },
+            {
+              "name": "かけうどん・そば",
+              "price": 200,
+              "kcal": 332,
+              "allergens": [
+                "小麦",
+                "卵",
+                "そば"
+              ]
+            },
+            {
+              "name": "ライス中(210g)",
+              "price": 120
             }
           ],
           "allergens": [

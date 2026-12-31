@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-16T01:42:55.343Z",
+  "updatedAt": "2026-12-09T06:02:31.599Z",
   "pages": [
     {
       "id": "lesson",
@@ -7,20 +7,20 @@
       "sourceUrl": "https://www.akashi.ac.jp/life/lesson.html",
       "items": [
         {
-          "title": "令和8年度後期時間割（20260924更新）",
-          "url": "https://www.akashi.ac.jp/o7en060000000c2u-att/R8_koukijikanwari_20260924-2.pdf",
-          "fileName": "R8_koukijikanwari_20260924-2.pdf",
+          "title": "令和8年度前期授業時間割（令和8年7月23日更新）",
+          "url": "https://www.akashi.ac.jp/o7en060000000c2u-att/R8zenki_20260723.pdf",
+          "fileName": "R8zenki_20260723.pdf",
+          "term": "前期",
+          "fiscalYear": 2026,
+          "updatedDate": "2026-07-23"
+        },
+        {
+          "title": "令和8年度後期授業時間割（令和8年9月24日更新）",
+          "url": "https://www.akashi.ac.jp/o7en060000000c2u-att/R8_koukijikanwari_20260924-3.pdf",
+          "fileName": "R8_koukijikanwari_20260924-3.pdf",
           "term": "後期",
           "fiscalYear": 2026,
           "updatedDate": "2026-09-24"
-        },
-        {
-          "title": "令和8年度前期時間割（20260401更新）",
-          "url": "https://www.akashi.ac.jp/o7en060000000d0c-att/R8zenki_20260401.pdf",
-          "fileName": "R8zenki_20260401.pdf",
-          "term": "前期",
-          "fiscalYear": 2026,
-          "updatedDate": "2026-04-01"
         }
       ]
     },

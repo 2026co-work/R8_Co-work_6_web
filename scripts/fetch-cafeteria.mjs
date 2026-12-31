@@ -10,6 +10,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import PDFParser from 'pdf2json';
+import { writeJsonIfChanged } from './lib/sync-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -475,6 +476,45 @@ export async function parseCafeteriaPdf(pdfBuffer) {
   });
 }
 
+export function mergeWeeklyMenus(primaryWeeks = [], secondaryWeeks = []) {
+  const byDate = new Map();
+  const addWeeks = (weeks, overwrite) => {
+    for (const w of (weeks || [])) {
+      for (const d of (w.days || [])) {
+        if (!d?.date) continue;
+        if (overwrite || !byDate.has(d.date)) {
+          byDate.set(d.date, { weekRange: w.weekRange || '', day: d });
+        }
+      }
+    }
+  };
+  addWeeks(secondaryWeeks, false);
+  addWeeks(primaryWeeks, true);
+
+  const entries = Array.from(byDate.values()).sort((a, b) => String(a.day.date).localeCompare(String(b.day.date)));
+  const grouped = new Map();
+  for (const { weekRange, day } of entries) {
+    const dt = new Date(`${day.date}T12:00:00+09:00`);
+    const offset = (dt.getUTCDay() + 6) % 7;
+    const mon = new Date(dt.getTime() - offset * 86400000);
+    const monKey = mon.toISOString().slice(0, 10);
+    if (!grouped.has(monKey)) {
+      grouped.set(monKey, { weekRange, days: [] });
+    }
+    const bucket = grouped.get(monKey);
+    if (weekRange && !bucket.weekRange) bucket.weekRange = weekRange;
+    bucket.days.push(day);
+  }
+  return Array.from(grouped.values()).map(w => {
+    if (w.days.length > 0) {
+      const first = w.days[0].date.slice(5).replace('-', '/');
+      const last = w.days[w.days.length - 1].date.slice(5).replace('-', '/');
+      w.weekRange = `${first} - ${last}`;
+    }
+    return w;
+  });
+}
+
 export async function loadBaselineCafeteria() {
   try {
     const raw = await fs.readFile(FALLBACK_PATH, 'utf-8');
@@ -507,7 +547,9 @@ export async function runFetchCafeteria() {
     const cafeteriaArticles = articles.filter(a => a.title && a.title.includes('食堂'));
     console.log(` -> 食堂関連記事数: ${cafeteriaArticles.length} 件`);
 
-    const studentArticle = cafeteriaArticles.find(a => a.title.includes('学生食堂')) || cafeteriaArticles[0];
+    const studentArticles = cafeteriaArticles.filter(a => a.title && a.title.includes('学生食堂'));
+    const studentArticle = studentArticles[0] || cafeteriaArticles[0];
+    const secondaryStudentArticle = studentArticles.length > 1 ? studentArticles[1] : null;
     const dormArticle = cafeteriaArticles.find(a => a.title.includes('寮生食堂'));
 
     let sourcePdfUrl = '';
@@ -578,6 +620,39 @@ export async function runFetchCafeteria() {
       }
     }
 
+    // 月替わり過渡期（来月メニュー先行公開時など）は直前月記事も結合し当月残日数を保持
+    if (isTextExtracted && secondaryStudentArticle) {
+      const secMeta = inferFiscalYearAndMonth(secondaryStudentArticle, fiscalYear, month);
+      if (secMeta.month !== month && secMeta.fiscalYear === fiscalYear) {
+        try {
+          const secUrl = secondaryStudentArticle.url?.startsWith('http')
+            ? secondaryStudentArticle.url
+            : new URL(secondaryStudentArticle.url || '', BASE_URL).href;
+          const secHtml = await fetchHtml(secUrl);
+          const secPdfUrl = extractPdfLinkFromHtml(secHtml, secUrl);
+          if (secPdfUrl && secPdfUrl !== sourcePdfUrl) {
+            const secRes = await fetch(secPdfUrl);
+            if (secRes.ok) {
+              const secBuf = Buffer.from(await secRes.arrayBuffer());
+              const secParsed = await parseCafeteriaPdf(secBuf);
+              if (secParsed.isTextExtracted) {
+                const secWeeks = parseWeeklyMenuTable(secParsed.pages, {
+                  fiscalYear: secMeta.fiscalYear,
+                  articleTitle: secondaryStudentArticle.title || ''
+                });
+                if (secWeeks.length > 0) {
+                  weeklyMenus = mergeWeeklyMenus(weeklyMenus, secWeeks);
+                  console.log(` -> 前月分 (${secMeta.month}月) とのマージ完了`);
+                }
+              }
+            }
+          }
+        } catch (e) {
+          console.warn(`[WARN] 前月食堂PDFマージスキップ: ${e.message}`);
+        }
+      }
+    }
+
     if (dormitoryPdfUrl) {
       try {
         const dormRes = await fetch(dormitoryPdfUrl);
@@ -621,10 +696,9 @@ export async function runFetchCafeteria() {
     }
   }
 
-  await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(OUTPUT_PATH, JSON.stringify(result, null, 2), 'utf-8');
-  console.log(`✔ cafeteria.json 保存完了: ${OUTPUT_PATH}`);
-  return result;
+  const { changed, data: finalData } = await writeJsonIfChanged(OUTPUT_PATH, result);
+  console.log(changed ? `✔ cafeteria.json 保存完了: ${OUTPUT_PATH}` : `✔ cafeteria.json 変更なし (タイムスタンプ保持): ${OUTPUT_PATH}`);
+  return finalData;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -13,6 +13,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import PDFParser from 'pdf2json';
+import { writeJsonIfChanged } from './lib/sync-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -200,19 +201,45 @@ export async function extractGridFromPdf(pdfPath) {
     pdfParser.on("pdfParser_dataReady", pdfData => {
       try {
         const page = pdfData.Pages[0];
-        const rawItems = page.Texts.map(t => ({
+        const decodedTexts = page.Texts.map(t => ({
           x: t.x,
           y: t.y,
-          w: t.w,
+          w: t.w || 0,
           text: decodeURIComponent(t.R[0].T).trim()
         })).filter(i => i.text.length > 0);
+
+        // 2点アンカー（時限ヘッダー行 1限〜4限 & 凡例行 [階段]）で用紙サイズ・余白差を補正
+        const periodHeaders = decodedTexts
+          .filter(i => /^[１２３４1-4]限$/.test(i.text) && i.y < (page.Height || 90) * 0.2)
+          .sort((a, b) => a.x - b.x);
+        const legendAnchor = decodedTexts.find(i => i.text.includes('[階段]'));
+
+        let ax = page.Width ? (126.165 / page.Width) : 1;
+        let bx = 0;
+        if (periodHeaders.length >= 2 && periodHeaders.at(-1).x > periodHeaders[0].x) {
+          ax = (120.435 - 11.039) / (periodHeaders.at(-1).x - periodHeaders[0].x);
+          bx = 11.039 - periodHeaders[0].x * ax;
+        }
+        let ay = ax;
+        let by = 0;
+        if (periodHeaders.length > 0 && legendAnchor && legendAnchor.y > periodHeaders[0].y) {
+          ay = (86.174 - 5.887) / (legendAnchor.y - periodHeaders[0].y);
+          by = 5.887 - periodHeaders[0].y * ay;
+        }
+
+        const rawItems = decodedTexts.map(i => ({
+          x: i.x * ax + bx,
+          y: i.y * ay + by,
+          w: i.w * ax,
+          text: i.text
+        }));
 
         const titleItem = rawItems.find(i => i.text.includes('時間割'));
         const title = titleItem ? titleItem.text : '明石高専 授業時間割表';
 
-        // 教室凡例の抽出 (y >= 86)
+        // 教室凡例の抽出 (y >= 85.5)
         const roomLegends = {};
-        rawItems.filter(i => i.y >= 86).forEach(i => {
+        rawItems.filter(i => i.y >= 85.5).forEach(i => {
           const matches = i.text.matchAll(/\[(.*?)\](.*?)(?=\s*\[|$)/g);
           for (const m of matches) {
             const abbr = m[1].trim();
@@ -380,14 +407,23 @@ export async function generateLessonsData(inputPath = DEFAULT_PDF, metadata = {}
     }
   }
 
+  const baseName = path.basename(fullPath);
+  const inferredTerm = metadata.term
+    || (/zenki|前期/i.test(baseName) ? '前期' : (/kouki|後期/i.test(baseName) ? '後期' : '後期'));
+  let inferredYear = metadata.fiscalYear ? Number(metadata.fiscalYear) : null;
+  if (!inferredYear) {
+    const rMatch = baseName.match(/R(\d+)/i);
+    inferredYear = rMatch ? (2018 + Number(rMatch[1])) : 2026;
+  }
+
   // 完全なJSONオブジェクト（メタデータ付き）
   return {
     meta: {
       title,
-      term: '後期',
-      fiscalYear: 2026,
+      term: inferredTerm,
+      fiscalYear: inferredYear,
       sourceUrl: metadata.sourceUrl || 'https://www.akashi.ac.jp/life/lesson.html',
-      sourceFile: path.basename(fullPath),
+      sourceFile: baseName,
       fetchedAt: metadata.fetchedAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       totalLessons: lessons.length
@@ -397,31 +433,52 @@ export async function generateLessonsData(inputPath = DEFAULT_PDF, metadata = {}
   };
 }
 
+function parseCliArgs(argv) {
+  let inputPath = '';
+  let term = '';
+  let fiscalYear = '';
+  let sourceUrl = '';
+  let syncFallback = false;
+  for (const arg of argv) {
+    if (arg === '--sync-fallback') syncFallback = true;
+    else if (arg.startsWith('--term=')) term = arg.slice(7);
+    else if (arg.startsWith('--fiscal-year=')) fiscalYear = arg.slice(14);
+    else if (arg.startsWith('--source-url=')) sourceUrl = arg.slice(13);
+    else if (!arg.startsWith('--') && !inputPath) inputPath = arg;
+  }
+  return { inputPath: inputPath || DEFAULT_PDF, term, fiscalYear, sourceUrl, syncFallback };
+}
+
 async function main() {
-  const inputArg = process.argv[2] || DEFAULT_PDF;
+  const cli = parseCliArgs(process.argv.slice(2));
   try {
-    const data = await generateLessonsData(inputArg);
+    const data = await generateLessonsData(cli.inputPath, {
+      ...(cli.term ? { term: cli.term } : {}),
+      ...(cli.fiscalYear ? { fiscalYear: Number(cli.fiscalYear) } : {}),
+      ...(cli.sourceUrl ? { sourceUrl: cli.sourceUrl } : {})
+    });
 
     const outDir = path.join(PROJECT_ROOT, 'dist-data');
     await fs.mkdir(outDir, { recursive: true });
 
-    // 1. Save dist-data/timetable-lessons.json
+    // 1. Save dist-data/timetable-lessons.json (only overwrite when content changed)
     const outPath = path.join(outDir, 'timetable-lessons.json');
-    await fs.writeFile(outPath, JSON.stringify(data, null, 2), 'utf-8');
+    const { changed, data: finalData } = await writeJsonIfChanged(outPath, data);
 
     // 2. Sync dist-data/lessons.json
     const lessonsPath = path.join(outDir, 'lessons.json');
-    await fs.writeFile(lessonsPath, JSON.stringify(data.lessons, null, 2), 'utf-8');
+    await writeJsonIfChanged(lessonsPath, finalData.lessons);
 
-    // 3. Sync scripts/fallbacks/timetable-lessons.json
-    const fallbackPath = path.join(PROJECT_ROOT, 'scripts', 'fallbacks', 'timetable-lessons.json');
-    await fs.mkdir(path.dirname(fallbackPath), { recursive: true });
-    await fs.writeFile(fallbackPath, JSON.stringify(data, null, 2), 'utf-8');
+    // 3. Only overwrite scripts/fallbacks when explicitly requested (--sync-fallback)
+    if (cli.syncFallback) {
+      const fallbackPath = path.join(PROJECT_ROOT, 'scripts', 'fallbacks', 'timetable-lessons.json');
+      await writeJsonIfChanged(fallbackPath, finalData);
+    }
 
-    console.log(`\n✔ 生成成功！`);
-    console.log(`   タイトル: ${data.meta.title}`);
-    console.log(`   取得日時 (fetchedAt): ${data.meta.fetchedAt}`);
-    console.log(`   授業件数: ${data.meta.totalLessons} 件 (本科: ${data.lessons.filter(l => l.grade <= 5).length}件, 専攻科: ${data.lessons.filter(l => l.grade >= 6).length}件)`);
+    console.log(changed ? `\n✔ 生成成功！` : `\n✔ 変更なし（既存のタイムスタンプを保持）`);
+    console.log(`   タイトル: ${finalData.meta.title}`);
+    console.log(`   取得日時 (fetchedAt): ${finalData.meta.fetchedAt}`);
+    console.log(`   授業件数: ${finalData.meta.totalLessons} 件 (本科: ${finalData.lessons.filter(l => l.grade <= 5).length}件, 専攻科: ${finalData.lessons.filter(l => l.grade >= 6).length}件)`);
     console.log(`   保存先: ${outPath} & ${lessonsPath}`);
   } catch (err) {
     console.error('エラー:', err);

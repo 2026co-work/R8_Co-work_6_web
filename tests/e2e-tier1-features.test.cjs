@@ -433,7 +433,7 @@ test('F8-T1-01: Prohibited routes reject to default home view', async () => {
   const prohibited = ['rooms', 'changes', 'congestion', 'principals', 'equipment'];
   prohibited.forEach(route => {
     app.navigate('#' + route);
-    assert.equal(app.document.title, 'ホーム — 明石高専');
+    assert.equal(app.document.title, 'ホーム — 明石高専 非公式学生ポータル');
   });
 });
 
@@ -607,8 +607,10 @@ test('F11-T1-04: National holiday banner displays on school holidays', async (t)
   const ready = read('app.js').includes('休業日') || read('app.js').includes('祝日');
   if (!requireOrSkip(t, ready, 'Holiday notice banner', 'M3')) return;
 
-  app.navigate('#timetable');
-  assert.match(app.elements.main.innerHTML, /祝日|休業日/);
+  app.navigate('#home');
+  assert.match(app.elements.main.innerHTML, /スポーツの日/);
+  assert.match(app.elements.main.innerHTML, /授業予定なし/);
+  assert.match(app.run("getAcademicLessonWeekInfo(new Date('2026-10-12T09:00:00+09:00')).label"), /休業日/);
 });
 
 test('F11-T1-05: Regular exam period banner renders during scheduled exam weeks', async (t) => {

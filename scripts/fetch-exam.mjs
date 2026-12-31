@@ -10,6 +10,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import PDFParser from 'pdf2json';
+import { writeJsonIfChanged, resolveActiveTermFromCalendar } from './lib/sync-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -183,11 +184,23 @@ export async function runFetchExam() {
     const notesPdf = links.find(l => l.url.includes('syotyui') || l.title.includes('諸注意'));
     const returnPdf = links.find(l => l.url.includes('touan') || l.title.includes('答案返却'));
 
-    // Check if the timetable is for the active term (後期) or previous (前期)
-    const isCurrentTermPublished = timetablePdf && (
-      timetablePdf.title.includes('後期') || 
-      timetablePdf.fileName.toLowerCase().includes('kouki')
-    );
+    let calendarJson = null;
+    try {
+      calendarJson = JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, 'dist-data', 'calendar.json'), 'utf-8'));
+    } catch {
+      // ignore missing calendar.json
+    }
+    const activeTerm = resolveActiveTermFromCalendar(calendarJson);
+    const termMarker = activeTerm.termKey === 'zenki' ? 'zenki' : 'kouki';
+
+    const matchesActiveTerm = (link) => {
+      if (!link) return false;
+      const t = String(link.title || '');
+      const f = String(link.fileName || '').toLowerCase();
+      return t.includes(activeTerm.term) || f.includes(termMarker);
+    };
+
+    const isCurrentTermPublished = matchesActiveTerm(timetablePdf);
 
     let status = 'scheduled';
     let sourcePdfUrl = '';
@@ -202,7 +215,7 @@ export async function runFetchExam() {
         const pdfRes = await fetch(sourcePdfUrl);
         if (pdfRes.ok) {
           const pdfBuf = Buffer.from(await pdfRes.arrayBuffer());
-          const parsedExam = await parseExamPdf(pdfBuf, baseline.meta.fiscalYear || 2026);
+          const parsedExam = await parseExamPdf(pdfBuf, activeTerm.fiscalYear || baseline.meta.fiscalYear || 2026);
           if (parsedExam.days.length > 0) {
             days = parsedExam.days;
             schedule = parsedExam.schedule;
@@ -213,26 +226,29 @@ export async function runFetchExam() {
         console.warn(`[WARN] 試験PDF解析失敗: ${e.message}`);
       }
     } else if (timetablePdf) {
-      // Only previous term PDF is available -> status is scheduled with link
       status = 'scheduled';
       sourcePdfUrl = '';
     } else {
       status = 'scheduled';
     }
 
+    const activeReturnUrl = matchesActiveTerm(returnPdf)
+      ? returnPdf.url
+      : (status === 'published' ? (baseline.meta.returnPdfUrl || '') : '');
+
     result = {
       meta: {
-        title: baseline.meta.title,
-        term: baseline.meta.term || '後期',
-        fiscalYear: baseline.meta.fiscalYear || 2026,
+        title: activeTerm.term === '前期' ? '令和8年度前期期末試験時間割' : baseline.meta.title,
+        term: activeTerm.term || baseline.meta.term || '後期',
+        fiscalYear: activeTerm.fiscalYear || baseline.meta.fiscalYear || 2026,
         status,
         noticeText: OFFICIAL_NOTICE_TEXT,
         sourceUrl: EXAM_PAGE_URL,
         sourcePdfUrl: sourcePdfUrl || (status === 'published' ? timetablePdf?.url : ''),
         notesPdfUrl: notesPdf?.url || baseline.meta.notesPdfUrl || '',
-        returnPdfUrl: returnPdf?.url || baseline.meta.returnPdfUrl || '',
-        examStartDate: baseline.meta.examStartDate || '2027-02-02',
-        examEndDate: baseline.meta.examEndDate || '2027-02-08',
+        returnPdfUrl: activeReturnUrl,
+        examStartDate: activeTerm.examStartDate || baseline.meta.examStartDate || '2027-02-02',
+        examEndDate: activeTerm.examEndDate || baseline.meta.examEndDate || '2027-02-08',
         updatedAt: new Date().toISOString()
       },
       periods: STANDARD_EXAM_PERIODS,
@@ -250,10 +266,9 @@ export async function runFetchExam() {
     }
   }
 
-  await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(OUTPUT_PATH, JSON.stringify(result, null, 2), 'utf-8');
-  console.log(`✔ exam.json 保存完了: ${OUTPUT_PATH}`);
-  return result;
+  const { changed, data: finalData } = await writeJsonIfChanged(OUTPUT_PATH, result);
+  console.log(changed ? `✔ exam.json 保存完了: ${OUTPUT_PATH}` : `✔ exam.json 変更なし (タイムスタンプ保持): ${OUTPUT_PATH}`);
+  return finalData;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

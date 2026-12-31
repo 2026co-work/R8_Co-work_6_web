@@ -178,40 +178,27 @@ test('CAFE-04: parseWeeklyMenuTable returns [] honestly when PDF has no extracta
   assert.deepEqual(mod.parseWeeklyMenuTable([{ Width: 52.6, Texts: [] }], { fiscalYear: 2026 }), []);
 });
 
-test('CAFE-05: dist-data/cafeteria.json contains verified Nov 2026 official PDF extraction', async () => {
+test('CAFE-05: dist-data/cafeteria.json contains verified official PDF extraction', async () => {
   const mod = await import('../scripts/fetch-cafeteria.mjs');
   const data = readJson('dist-data/cafeteria.json');
   assert.equal(data.meta.isTextExtracted, true);
-  assert.equal(data.meta.month, 11);
-  assert.equal(data.meta.fiscalYear, 2026);
-  assert.equal(data.weeklyMenus.length, 5);
+  assert.ok(Number.isInteger(data.meta.month) && data.meta.month >= 1 && data.meta.month <= 12);
+  assert.ok(Number.isInteger(data.meta.fiscalYear) && data.meta.fiscalYear >= 2026);
+  assert.ok(Array.isArray(data.weeklyMenus) && data.weeklyMenus.length >= 3);
 
   const allDays = data.weeklyMenus.flatMap(w => w.days);
-  assert.equal(allDays.length, 21);
+  assert.ok(allDays.length >= 10, 'Extracted monthly menu must contain >= 10 days');
 
-  const nov02 = allDays.find(d => d.date === '2026-11-02');
-  const nov03 = allDays.find(d => d.date === '2026-11-03');
-  const nov23 = allDays.find(d => d.date === '2026-11-23');
-  assert.equal(nov02?.isOpen, false);
-  assert.equal(nov02?.closedReason, '臨時休業');
-  assert.equal(nov03?.isOpen, false);
-  assert.equal(nov03?.closedReason, '文化の日');
-  assert.equal(nov23?.isOpen, false);
-  assert.equal(nov23?.closedReason, '勤労感謝の日');
-
-  const nov04 = allDays.find(d => d.date === '2026-11-04');
-  assert.equal(nov04?.isOpen, true);
-  assert.equal(nov04?.lunchA?.name, '照りマヨチキン');
-  assert.equal(nov04?.lunchA?.price, 430);
-  assert.equal(nov04?.lunchB?.name, '豚の生姜焼き丼');
-
-  const nov26 = allDays.find(d => d.date === '2026-11-26');
-  assert.equal(nov26?.isOpen, true);
-  assert.equal(nov26?.lunchA?.name, '和風おろし豚焼肉');
-  assert.equal(nov26?.lunchA?.price, 430);
-  assert.equal(nov26?.lunchB?.name, '鶏肉クッパ');
-  assert.equal(nov26?.noodle?.name, '醤油ラーメン');
-  assert.equal(nov26?.bowl?.name, 'かつ丼');
+  for (const day of allDays) {
+    assert.match(day.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(['月', '火', '水', '木', '金', '土', '日'].includes(day.dayOfWeek));
+    assert.equal(typeof day.isOpen, 'boolean');
+    if (day.isOpen) {
+      assert.ok(day.lunchA || day.lunchB || day.noodle || day.bowl || (day.regularMenu && day.regularMenu.length > 0) || day.notice);
+    } else {
+      assert.ok(typeof day.closedReason === 'string' && day.closedReason.length > 0);
+    }
+  }
 
   // Every extracted allergen must belong to the official 8 allergens
   const officialSet = new Set(mod.OFFICIAL_ALLERGENS);
@@ -220,4 +207,16 @@ test('CAFE-05: dist-data/cafeteria.json contains verified Nov 2026 official PDF 
       assert.ok(officialSet.has(al), `Unexpected allergen "${al}" on ${day.date}`);
     }
   }
+});
+
+test('CAFE-06: mergeWeeklyMenus combines current and next month menus without duplicates', async () => {
+  const mod = await import('../scripts/fetch-cafeteria.mjs');
+  const prevMonth = [{ weekRange: '11/30 - 11/30', days: [{ date: '2026-11-30', dayOfWeek: '月', isOpen: true }, { date: '2026-12-01', dayOfWeek: '火', isOpen: false, closedReason: 'old' }] }];
+  const nextMonth = [{ weekRange: '12/01 - 12/04', days: [{ date: '2026-12-01', dayOfWeek: '火', isOpen: true, lunchA: { name: 'パエリア' } }] }];
+  const merged = mod.mergeWeeklyMenus(nextMonth, prevMonth);
+  const allDays = merged.flatMap(w => w.days);
+  assert.deepEqual(allDays.map(d => d.date), ['2026-11-30', '2026-12-01']);
+  assert.equal(merged[0].weekRange, '11/30 - 12/01');
+  assert.equal(allDays[1].isOpen, true);
+  assert.equal(allDays[1].lunchA.name, 'パエリア');
 });

@@ -9,6 +9,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeJsonIfChanged } from './lib/sync-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -278,10 +279,9 @@ export async function runFetchCalendar() {
     }
   }
 
-  await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await fs.writeFile(OUTPUT_PATH, JSON.stringify(result, null, 2), 'utf-8');
-  console.log(`✔ calendar.json 保存完了: ${OUTPUT_PATH}`);
-  return result;
+  const { changed, data: finalData } = await writeJsonIfChanged(OUTPUT_PATH, result);
+  console.log(changed ? `✔ calendar.json 保存完了: ${OUTPUT_PATH}` : `✔ calendar.json 変更なし (タイムスタンプ保持): ${OUTPUT_PATH}`);
+  return finalData;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -9,6 +9,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeJsonIfChanged } from './lib/sync-utils.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -220,14 +221,13 @@ export async function runFetchTimetableLinks(options = {}) {
 
   const totalItems = results.pages.reduce((acc, p) => acc + (p.items?.length || 0), 0);
   if (totalItems > 0) {
-    await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-    await fs.writeFile(OUTPUT_PATH, JSON.stringify(results, null, 2), 'utf-8');
-    console.log(`\n✔ 取得完了！ JSONファイルを保存しました:`);
+    const { changed, data: finalData } = await writeJsonIfChanged(OUTPUT_PATH, results);
+    console.log(changed ? `\n✔ 取得完了！ JSONファイルを保存しました:` : `\n✔ 変更なし（既存の updatedAt を保持）:`);
     console.log(`   ${OUTPUT_PATH}`);
+    return finalData;
   } else if (previousData) {
     console.warn('\n[WARN] 新規取得結果が0件のため、既存/フォールバックデータを保護します。');
-    await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-    await fs.writeFile(OUTPUT_PATH, JSON.stringify(previousData, null, 2), 'utf-8');
+    await writeJsonIfChanged(OUTPUT_PATH, previousData);
   }
 
   return results;
